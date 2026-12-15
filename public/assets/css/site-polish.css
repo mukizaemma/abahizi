@@ -79,11 +79,6 @@ img {
     transform: translateX(-50%);
 }
 
-.lh-impact__title .lh-accent,
-.lh-hero__title-line--accent {
-    background: linear-gradient(transparent 72%, color-mix(in srgb, var(--sp-gold) 28%, transparent) 72%);
-}
-
 /* ---------- Buttons ---------- */
 .lh-btn,
 .site-editorial .tp-btn {
@@ -193,6 +188,64 @@ img {
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 50%;
+}
+
+/* ---------- Full-screen hero ----------
+   The image area is exactly one screen tall; the stats bar sits below it
+   instead of covering the bottom of the photo. svh = stable on mobile
+   (doesn't jump when the browser toolbar hides). */
+.lh-hero {
+    min-height: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start !important;
+}
+
+.lh-hero__media {
+    inset: 0 0 auto 0 !important;
+    height: 100vh;
+    height: 100svh;
+}
+
+.lh-hero__media .lh-hero__slide {
+    background-position: center center;
+}
+
+.lh-hero__overlay {
+    bottom: auto !important;
+    height: 100vh;
+    height: 100svh;
+}
+
+.lh-hero__content {
+    position: relative;
+    z-index: 2;
+    flex: none !important;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    box-sizing: border-box;
+    align-content: end;
+}
+
+.lh-hero__bar {
+    flex: none;
+}
+
+/* ---------- Full-screen inner-page headers ---------- */
+.site-editorial .tp-breadcrumb__area.tp-breadcrumb-height {
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    display: flex;
+    align-items: flex-end;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+.site-editorial .tp-breadcrumb__area.tp-breadcrumb-height > .container {
+    width: 100%;
 }
 
 /* ---------- Hero ---------- */
@@ -325,10 +378,6 @@ img {
     .lh-move {
         padding-top: 3.5rem;
         padding-bottom: 3.5rem;
-    }
-
-    .site-editorial .tp-breadcrumb__area.tp-breadcrumb-height {
-        min-height: 56vh;
     }
 }
 
@@ -510,7 +559,6 @@ img {
 
     /* ---- Inner pages ---- */
     .site-editorial .tp-breadcrumb__area.tp-breadcrumb-height {
-        min-height: 46vh;
         padding-top: 6.5rem;
         padding-bottom: 2.25rem;
     }
@@ -551,7 +599,10 @@ img {
         justify-content: center;
         text-align: center;
         font-size: 0.82rem;
-        padding-right: 3.5rem; /* keep clear of the floating button */
+    }
+
+    .site-footer__lower {
+        padding-bottom: 3.25rem; /* keep clear of the floating buttons */
     }
 
     /* ---- Floating buttons: smaller, stacked, out of the way ---- */
