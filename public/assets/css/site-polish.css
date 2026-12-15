@@ -1,0 +1,607 @@
+/* ==========================================================================
+   Site polish — visual refinements + mobile-first fixes.
+   Loaded last. Uses only the brand tokens set in layouts/frontbase:
+   --brand-primary (gold), --brand-secondary (ink), --brand-neutral.
+   ========================================================================== */
+
+:root {
+    --sp-gold: var(--brand-primary, #fad200);
+    --sp-ink: var(--brand-secondary, #000);
+    --sp-on-gold: var(--brand-on-primary, #111);
+    --sp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --sp-shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.06);
+    --sp-shadow-md: 0 18px 44px rgba(0, 0, 0, 0.1);
+    --sp-radius: 1.1rem;
+}
+
+/* ---------- Base ---------- */
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+    overflow-x: clip; /* stop the few-pixel sideways wobble on phones */
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background: var(--sp-gold);
+    color: var(--sp-on-gold);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.site-editorial a:focus-visible,
+.site-editorial button:focus-visible,
+.site-editorial .form-control:focus-visible {
+    outline: 3px solid var(--sp-gold);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+}
+
+/* Gold underline accent under section titles */
+.lh-craft__title,
+.lh-move__title,
+.lh-about__title,
+.lh-social__title,
+.impact-pillars__title {
+    position: relative;
+    padding-bottom: 0.9rem;
+}
+
+.lh-craft__title::after,
+.lh-move__title::after,
+.lh-about__title::after,
+.lh-social__title::after,
+.impact-pillars__title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 3.25rem;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--sp-gold);
+}
+
+.impact-pillars__title::after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.lh-impact__title .lh-accent,
+.lh-hero__title-line--accent {
+    background: linear-gradient(transparent 72%, color-mix(in srgb, var(--sp-gold) 28%, transparent) 72%);
+}
+
+/* ---------- Buttons ---------- */
+.lh-btn,
+.site-editorial .tp-btn {
+    transition: transform 0.3s var(--sp-ease), box-shadow 0.3s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.lh-btn:hover,
+.site-editorial .tp-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+}
+
+.lh-btn:active,
+.site-editorial .tp-btn:active {
+    transform: translateY(0);
+}
+
+.lh-btn--primary,
+.site-editorial .tp-btn--lux {
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--sp-gold) 35%, transparent);
+}
+
+/* ---------- Header ---------- */
+.site-editorial .tp-header-3__area {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+}
+
+.site-editorial .tp-header-3__area.header-sticky {
+    background: rgba(255, 255, 255, 0.88) !important;
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+}
+
+.site-editorial .tp-header-3__main-menu > nav > ul > li > a {
+    position: relative;
+}
+
+.site-editorial .tp-header-3__main-menu > nav > ul > li > a::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1.4rem;
+    height: 2px;
+    background: var(--sp-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--sp-ease);
+}
+
+.site-editorial .tp-header-3__main-menu > nav > ul > li:hover > a::before {
+    transform: scaleX(1);
+}
+
+.site-editorial .tp-submenu {
+    border-radius: 0.9rem !important;
+    overflow: hidden;
+    box-shadow: var(--sp-shadow-md) !important;
+    border-top: 3px solid var(--sp-gold) !important;
+}
+
+/* Hamburger: round brand button instead of a bordered square */
+.site-editorial .tp-menu-bar {
+    width: 2.85rem;
+    height: 2.85rem;
+    display: inline-grid !important;
+    place-items: center;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 0 !important;
+    background: var(--sp-gold) !important;
+    color: var(--sp-on-gold) !important;
+    text-shadow: none !important;
+    font-size: 1.05rem !important;
+    line-height: 1 !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    transition: transform 0.25s var(--sp-ease);
+}
+
+.site-editorial .tp-menu-bar:active {
+    transform: scale(0.94);
+}
+
+.site-editorial .tp-header-3__area .tp-menu-bar,
+.site-editorial .tp-header-3__area.header-sticky .tp-menu-bar {
+    color: var(--sp-on-gold) !important;
+}
+
+/* ---------- Mobile off-canvas menu ---------- */
+.tpoffcanvas {
+    border-top: 4px solid var(--sp-gold);
+}
+
+.tpoffcanvas .tp-main-menu-mobile ul li > a {
+    display: block;
+    padding-top: 0.85rem !important;
+    padding-bottom: 0.85rem !important;
+    font-size: 1.02rem;
+}
+
+.tpoffcanvas .tp-main-menu-mobile ul li > a:hover,
+.tpoffcanvas .tp-main-menu-mobile ul li.active > a {
+    color: var(--sp-gold) !important;
+}
+
+.tpoffcanvas__close-btn .close-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+}
+
+/* ---------- Hero ---------- */
+.lh-hero__bar {
+    border-top: 3px solid var(--sp-gold);
+}
+
+.lh-hero__bar-item--stat {
+    border-radius: 0.9rem;
+    transition: background-color 0.3s ease;
+}
+
+.lh-hero__bar-item--stat:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* ---------- Cards ---------- */
+.lh-craft .lh-product-card,
+.lh-value-card,
+.impact-pillar-card {
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.lh-product-card__link i,
+.lh-product-card__link svg {
+    transition: transform 0.3s var(--sp-ease);
+}
+
+.lh-product-card:hover .lh-product-card__link i,
+.lh-product-card:hover .lh-product-card__link svg {
+    transform: translateX(4px);
+}
+
+.lh-value-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.lh-value-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--sp-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--sp-ease);
+}
+
+.lh-value-card:hover::before {
+    transform: scaleX(1);
+}
+
+.lh-value-card__icon {
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--sp-gold) 16%, #fff);
+}
+
+/* Impact pillars: titles were rendering black on the black section */
+.site-editorial .lh-impact .lh-pillar .lh-pillar__title {
+    color: #fff !important;
+}
+
+.lh-pillar {
+    transition: transform 0.35s var(--sp-ease), border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.lh-pillar:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--sp-gold) 45%, transparent);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.lh-impact-photo {
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Forms ---------- */
+.site-editorial .form-control,
+.site-editorial .form-select {
+    font-size: 1rem; /* ≥16px stops iOS zooming into inputs */
+}
+
+/* ---------- Footer ---------- */
+.site-editorial .site-footer {
+    position: relative;
+    border-top: 3px solid var(--sp-gold);
+}
+
+.site-footer__nav a,
+.site-footer__contact-link {
+    transition: color 0.25s ease, padding-left 0.25s var(--sp-ease);
+}
+
+.site-footer__nav a:hover {
+    color: var(--sp-gold) !important;
+    padding-left: 0.3rem;
+}
+
+.site-footer__social {
+    transition: transform 0.25s var(--sp-ease), background-color 0.25s ease, color 0.25s ease;
+}
+
+.site-footer__social:hover {
+    transform: translateY(-3px);
+    background: var(--sp-gold) !important;
+    color: var(--sp-on-gold) !important;
+}
+
+/* ---------- Floating buttons ---------- */
+.scroll-top {
+    width: 2.75rem !important;
+    height: 2.75rem !important;
+    line-height: 2.75rem !important;
+    border-radius: 50% !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.site-float-whatsapp {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+/* ==========================================================================
+   Tablet
+   ========================================================================== */
+@media (max-width: 991.98px) {
+    .lh-about,
+    .lh-craft,
+    .lh-impact,
+    .lh-move {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    .site-editorial .tp-breadcrumb__area.tp-breadcrumb-height {
+        min-height: 56vh;
+    }
+}
+
+/* ==========================================================================
+   Phones
+   ========================================================================== */
+@media (max-width: 767.98px) {
+    .container {
+        padding-left: 1.15rem;
+        padding-right: 1.15rem;
+    }
+
+    /* Header: compact, no overflow */
+    .site-header-row {
+        --bs-gutter-x: 0.75rem;
+        min-height: 4rem;
+    }
+
+    .site-editorial .site-header__logo-img {
+        height: 46px !important;
+        width: auto !important;
+    }
+
+    /* Hero */
+    .lh-hero__content {
+        padding-top: 6.5rem;
+    }
+
+    .lh-hero__title {
+        font-size: clamp(2.15rem, 9.5vw, 2.8rem) !important;
+    }
+
+    .lh-hero__subtitle {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .lh-hero__actions {
+        gap: 0.65rem !important;
+    }
+
+    .lh-hero__bar-list--stats {
+        gap: 0.4rem 0.75rem;
+        padding: 1.1rem 0 1.2rem;
+    }
+
+    .lh-hero__bar-item--stat {
+        min-height: 0;
+        padding: 0.6rem 0.25rem;
+    }
+
+    /* Section titles a touch smaller */
+    .lh-craft__title,
+    .lh-move__title,
+    .lh-about__title {
+        font-size: clamp(1.9rem, 8vw, 2.3rem);
+        max-width: none;
+    }
+
+    .lh-impact__title {
+        font-size: clamp(1.9rem, 8vw, 2.3rem) !important;
+    }
+
+    /* ---- Swipeable product rail instead of a 2,000px-tall stack ---- */
+    .lh-craft__cards {
+        display: grid !important;
+        grid-template-columns: none !important;
+        grid-auto-flow: column;
+        grid-auto-columns: 78%;
+        gap: 0.9rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        margin: 0 -1.15rem;
+        padding: 0.5rem 1.15rem 1.5rem;
+        scroll-padding-left: 1.15rem;
+        scrollbar-width: none;
+    }
+
+    .lh-craft__cards::-webkit-scrollbar {
+        display: none;
+    }
+
+    .lh-craft__cards > * {
+        scroll-snap-align: start;
+    }
+
+    .lh-craft .lh-product-card:hover {
+        transform: none;
+    }
+
+    .lh-craft__cards::after {
+        content: "";
+        width: 1px;
+    }
+
+    /* ---- Impact pillars: same swipe rail ---- */
+    .lh-impact__pillars {
+        display: grid !important;
+        grid-template-columns: none !important;
+        grid-auto-flow: column;
+        grid-auto-columns: 74%;
+        gap: 0.85rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        margin: 0 -1.15rem 1.5rem;
+        padding: 0.25rem 1.15rem 1rem;
+        scroll-padding-left: 1.15rem;
+        scrollbar-width: none;
+    }
+
+    .lh-impact__pillars::-webkit-scrollbar {
+        display: none;
+    }
+
+    .lh-impact__pillars > * {
+        scroll-snap-align: start;
+    }
+
+    .lh-pillar:hover {
+        transform: none;
+    }
+
+    .lh-pillar__media {
+        height: 8.5rem;
+    }
+
+    .lh-pillar__title {
+        font-size: 1.08rem;
+    }
+
+    .lh-impact__photos {
+        gap: 0.6rem;
+    }
+
+    /* ---- Values: compact icon + text rows ---- */
+    .lh-move__cards {
+        grid-template-columns: 1fr !important;
+        gap: 0.75rem;
+    }
+
+    .lh-value-card {
+        min-height: 0;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1rem;
+        align-items: start;
+        padding: 1.15rem 1.1rem;
+    }
+
+    .lh-value-card__icon {
+        grid-row: span 2;
+        margin: 0;
+    }
+
+    .lh-value-card h3 {
+        margin-top: 0.3rem;
+        font-size: 1.2rem;
+    }
+
+    .lh-value-card:hover {
+        transform: none;
+    }
+
+    /* ---- Buttons: full width, comfortable tap size ---- */
+    .lh-impact__actions,
+    .lh-hero__actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .lh-btn {
+        min-height: 3rem;
+        justify-content: center;
+    }
+
+    /* ---- Inner pages ---- */
+    .site-editorial .tp-breadcrumb__area.tp-breadcrumb-height {
+        min-height: 46vh;
+        padding-top: 6.5rem;
+        padding-bottom: 2.25rem;
+    }
+
+    .site-editorial .tp-breadcrumb__area.tp-breadcrumb-height .tp-breadcrumb__title {
+        font-size: clamp(2rem, 9vw, 2.6rem);
+    }
+
+    .site-editorial .lux-card:hover,
+    .site-editorial .factory-offer-card:hover,
+    .site-editorial .shop-product-card:hover,
+    .site-editorial .impact-hub-card:hover,
+    .site-editorial .impact-initiative-card:hover,
+    .site-editorial .about-core-white-card:hover,
+    .site-editorial .contact-stat-card:hover,
+    .site-editorial .tp-blog-2__item:hover {
+        transform: none;
+    }
+
+    /* ---- Footer: tighter and two-column links ---- */
+    .site-footer__upper .container {
+        padding-top: 2.5rem !important;
+        padding-bottom: 2rem !important;
+    }
+
+    .site-footer__nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 1rem;
+    }
+
+    .site-footer__col + .site-footer__col {
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .site-editorial .site-footer__legal {
+        justify-content: center;
+        text-align: center;
+        font-size: 0.82rem;
+        padding-right: 3.5rem; /* keep clear of the floating button */
+    }
+
+    /* ---- Floating buttons: smaller, stacked, out of the way ---- */
+    .scroll-top {
+        right: 1rem !important;
+        bottom: 1rem !important;
+        width: 2.5rem !important;
+        height: 2.5rem !important;
+        line-height: 2.5rem !important;
+    }
+
+    .site-float-whatsapp {
+        right: 1rem !important;
+        bottom: 4rem !important;
+        width: 2.9rem !important;
+        height: 2.9rem !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .lh-craft__cards {
+        grid-auto-columns: 84%;
+    }
+
+    .lh-impact__pillars {
+        grid-auto-columns: 82%;
+    }
+
+    .lh-hero__bar-item--stat .lh-hero__bar-label {
+        font-size: 0.78rem;
+    }
+}
+
+@media (hover: none) {
+    .lh-craft .lh-product-card:hover .lh-product-card__media img,
+    .lh-impact-photo:hover img {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .lh-btn,
+    .site-editorial .tp-btn,
+    .lh-pillar,
+    .lh-value-card::before,
+    .site-editorial .tp-header-3__main-menu > nav > ul > li > a::before {
+        transition: none !important;
+    }
+}

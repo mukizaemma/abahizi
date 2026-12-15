@@ -28,6 +28,7 @@
     <link href="{{ asset('assets/css/luxury-demo.css') }}?v=20260917c" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('assets/css/landing-home.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/site-editorial.css') }}?v=20260917n">
+    <link rel="stylesheet" href="{{ asset('assets/css/site-polish.css') }}?v=20261216a">
 
     <!-- Non-critical CSS: load after first paint -->
     <link rel="stylesheet" href="{{ asset('assets/css/animate.css') }}" media="print" onload="this.media='all'">
