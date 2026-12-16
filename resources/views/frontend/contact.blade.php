@@ -27,6 +27,13 @@
         $channelsReady = $formChannels['channels_ready'] ?? false;
         $contactInterestOptions = \App\Support\FormChannelService::contactInterestLabels();
         $oldInterests = (array) old('interests', []);
+        // Arriving from a homepage "Work with us" path: pre-tick the matching interests.
+        $contactTopic = in_array(request('topic'), ['brand', 'partner'], true) ? request('topic') : null;
+        if ($contactTopic && $oldInterests === []) {
+            $oldInterests = $contactTopic === 'brand'
+                ? ['manufacturing', 'wholesale']
+                : ['partnership', 'fundraising'];
+        }
     @endphp
 
     <section class="contact-page-shell pt-40 pb-50 grey-bg">
@@ -69,12 +76,19 @@
                 </div>
             </div>
 
-            <div class="contact-split">
+            <div class="contact-split" id="contact-form">
                 <div class="contact-split__form">
                     <div class="contact-form-zone__intro">
                         <h2 class="contact-form-zone__title">If it is easier, send the form below</h2>
                         <p class="contact-page-lead mb-0">Tell us more about how we can partner — custom bags, collaboration, training, or a visit. Submit with WhatsApp or email; we save your request, then open the app so you can send the prepared message.</p>
                     </div>
+
+                    @if($contactTopic)
+                        <div class="alert alert-light border contact-form-zone__alert contact-topic-note">
+                            <i class="fas {{ $contactTopic === 'brand' ? 'fa-industry' : 'fa-hand-holding-heart' }} me-2" aria-hidden="true"></i>
+                            {{ $contactTopic === 'brand' ? __('site.landing.path_brand_note') : __('site.landing.path_partner_note') }}
+                        </div>
+                    @endif
 
                     @if(!empty($product))
                         <div class="alert alert-light border contact-form-zone__alert">

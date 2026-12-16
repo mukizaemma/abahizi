@@ -24,6 +24,8 @@
                 </div>
                 @include('admin.includes.landing-copy-form', ['group' => 'impact', 'title' => 'Impact section titles (homepage)'])
                 @include('admin.includes.landing-copy-form', ['group' => 'impact_hub', 'title' => 'Impact page cards'])
+                @include('admin.includes.landing-copy-form', ['group' => 'model', 'title' => 'Ownership model (homepage)'])
+                @include('admin.includes.landing-copy-form', ['group' => 'transform', 'title' => 'Transform themes (Community page)'])
                 @include('admin.includes.page-header-form', ['pageKey' => 'impact'])
                 @include('admin.includes.page-header-form', ['pageKey' => 'impact_employee'])
                 <div class="row">

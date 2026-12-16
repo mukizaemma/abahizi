@@ -35,6 +35,20 @@ class ImpactStats
         return $onBar !== [] ? $onBar : $items;
     }
 
+    /**
+     * Consistent public formatting: "1500" → "1,500", "20000+" → "20,000+".
+     * Values that already contain separators or words are left untouched.
+     */
+    public static function display(string $value): string
+    {
+        $value = trim($value);
+        if (preg_match('/^(\D*?)(\d{4,})(\D*)$/', $value, $m)) {
+            return $m[1] . number_format((int) $m[2]) . $m[3];
+        }
+
+        return $value;
+    }
+
     public static function counterTarget(string $value): int
     {
         $digits = preg_replace('/\D/', '', $value);

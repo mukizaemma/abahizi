@@ -28,7 +28,7 @@
     <link href="{{ asset('assets/css/luxury-demo.css') }}?v=20260917c" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('assets/css/landing-home.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/site-editorial.css') }}?v=20260917n">
-    <link rel="stylesheet" href="{{ asset('assets/css/site-polish.css') }}?v=20261216f">
+    <link rel="stylesheet" href="{{ asset('assets/css/site-polish.css') }}?v=20261216n">
 
     <!-- Non-critical CSS: load after first paint -->
     <link rel="stylesheet" href="{{ asset('assets/css/animate.css') }}" media="print" onload="this.media='all'">
@@ -49,6 +49,19 @@
     @php
         $theme = \App\Support\ThemeService::fromSetting($setting ?? null);
         $isLandingHome = request()->routeIs('home');
+        // Hide menu links to pages that have nothing published yet.
+        $navHas = \Illuminate\Support\Facades\Cache::remember('nav_has_content', 300, function () {
+            $safe = function (callable $check) {
+                try { return (bool) $check(); } catch (\Throwable $e) { return true; }
+            };
+            return [
+                'updates' => $safe(fn () => \App\Models\News::query()->published()->exists()),
+                'gallery' => $safe(fn () => \App\Models\Image::query()->exists()),
+                'testimonials' => $safe(fn () => \App\Models\Testimony::query()->where(function ($q) {
+                    $q->whereNull('status')->orWhere('status', 'Publish')->orWhere('status', 'Active');
+                })->exists()),
+            ];
+        });
     @endphp
 
     <link href="{{ $theme['fonts_href'] }}" rel="stylesheet">
@@ -169,7 +182,9 @@
                                             <li><a href="{{ route('ourMission') }}">{{ __('site.nav.mission') }}</a></li>
                                             <li><a href="{{ route('whatWeDo') }}">{{ __('site.nav.what_we_do') }}</a></li>
                                             <li><a href="{{ route('team') }}">{{ __('site.nav.team') }}</a></li>
+                                            @if($navHas['testimonials'])
                                             <li><a href="{{ route('testimonials') }}">{{ __('site.nav.testimonials') }}</a></li>
+                                            @endif
                                         </ul>
                                     </li>
                                     <li><a href="{{ route('ourFactory') }}">{{ __('site.nav.factory') }}</a></li>
@@ -184,8 +199,12 @@
                                             <li><a href="{{ route('impactReports') }}">{{ __('site.nav.social_impact_reports') }}</a></li>
                                         </ul>
                                     </li>
+                                    @if($navHas['updates'])
                                     <li><a href="{{ route('posts') }}">{{ __('site.nav.updates') }}</a></li>
+                                    @endif
+                                    @if($navHas['gallery'])
                                     <li><a href="{{ route('gallery') }}">{{ __('site.nav.gallery') }}</a></li>
+                                    @endif
                                 </ul>
                             </nav>
                         </div>
@@ -249,8 +268,12 @@
                             @endif
                             <li><a href="{{ route('impactPage') }}">{{ __('site.nav.impact') }}</a></li>
                             <li><a href="{{ route('impactCommunity') }}">{{ __('site.nav.community') }}</a></li>
+                            @if($navHas['updates'])
                             <li><a href="{{ route('posts') }}">{{ __('site.nav.updates') }}</a></li>
+                            @endif
+                            @if($navHas['gallery'])
                             <li><a href="{{ route('gallery') }}">{{ __('site.nav.gallery') }}</a></li>
+                            @endif
                         </ul>
                     </div>
 
@@ -357,9 +380,10 @@
     <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script defer src="{{ asset('assets/js/site-form-channels.js') }}"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
-    <script defer src="{{ asset('assets/js/luxury-site.js') }}?v=20260917k"></script>
+    <script defer src="{{ asset('assets/js/luxury-site.js') }}?v=20261216a"></script>
+    <script defer src="{{ asset('assets/js/site-stories.js') }}?v=20261216b"></script>
     @if($isLandingHome ?? false)
-        <script defer src="{{ asset('assets/js/landing-home.js') }}?v=20260917m"></script>
+        <script defer src="{{ asset('assets/js/landing-home.js') }}?v=20261216c"></script>
     @endif
     <script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script>
 

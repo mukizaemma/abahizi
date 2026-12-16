@@ -141,6 +141,7 @@
                         </button>
                     </div>
                 </form>
+                @include('admin.includes.landing-copy-form', ['group' => 'credentials', 'title' => 'Credentials strip (under the banner)'])
 
                 <div class="card mb-4" data-hero-panel="slideshow">
                     <div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-2">

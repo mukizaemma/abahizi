@@ -10,12 +10,6 @@
         'caption' => empty($page->description) ? \App\Support\SiteCopy::get('impact_reports_lead') : null,
     ])
 
-    @include('frontend.includes.impact-pillars', [
-        'heading' => 'Our impact pillars',
-        'lead' => \App\Support\SiteCopy::get('impact_reports_lead'),
-        'tone' => 'cream',
-    ])
-
     <section class="lux-section impact-detail grey-bg">
         <div class="container">
             @if(!empty($page->description))

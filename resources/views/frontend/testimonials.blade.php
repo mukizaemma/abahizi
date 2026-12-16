@@ -1,6 +1,6 @@
 @extends('layouts.frontbase')
 
-@section('title', 'Home Page')
+@section('title', __('site.nav.testimonials'))
 
 @section('content')
 
@@ -9,6 +9,8 @@
             'pageKey' => 'testimonials',
             'title' => 'Our Testimonials',
         ])
+
+    @include('frontend.includes.landing.partner-quotes', ['variant' => 'page'])
 
     <!-- testimonial-area-start -->
     @include('frontend.includes.testimonials')

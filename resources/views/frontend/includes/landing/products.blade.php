@@ -161,7 +161,7 @@
                                     data-lh-gallery-index="{{ $card['index'] }}"
                                     aria-controls="lh-product-lightbox"
                                 >
-                                    {{ __('site.landing.product_view') }} <span aria-hidden="true">→</span>
+                                    {{ __('site.landing.product_zoom') }} <i class="far fa-expand" aria-hidden="true"></i>
                                 </button>
                             @endif
                         </div>

@@ -19,8 +19,10 @@
                 <div class="container-fluid px-4 py-4">
                     <div class="admin-page-header">
                         <h1>Testimonials</h1>
-                        <p class="text-muted mb-0">Quotes from partners, clients, or community members. These can also appear on impact stories.</p>
+                        <p class="text-muted mb-0">Artisan stories and quotes. The three most recent published entries appear in the homepage “Meet the Heroines” section: use the artisan’s name, a short headline as the title (e.g. “From cleaner to seamstress”), the full story, and a portrait photo.</p>
                     </div>
+                    @include('admin.includes.landing-copy-form', ['group' => 'heroines', 'title' => 'Meet the Heroines (homepage)'])
+                    @include('admin.includes.landing-copy-form', ['group' => 'quotes', 'title' => 'Partner quotes (homepage & Testimonials page)'])
                     @include('admin.includes.page-header-form', ['pageKey' => 'testimonials'])
                     <div class="row">
                         @if (session()->has('success'))

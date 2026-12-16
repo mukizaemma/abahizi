@@ -14,7 +14,18 @@
     if ($aboutBody === '') {
         $aboutBody = __('site.landing.about_text');
     } else {
-        $aboutBody = \Illuminate\Support\Str::limit($aboutBody, 420, '…');
+        // Keep whole sentences only — never cut mid-word ("Abahizi doesn't just d…").
+        if (mb_strlen($aboutBody) > 420) {
+            $sentences = preg_split('/(?<=[.!?])\s+/u', $aboutBody) ?: [$aboutBody];
+            $kept = '';
+            foreach ($sentences as $sentence) {
+                if ($kept !== '' && mb_strlen($kept . ' ' . $sentence) > 420) {
+                    break;
+                }
+                $kept = trim($kept . ' ' . $sentence);
+            }
+            $aboutBody = $kept;
+        }
     }
 
     $aboutImage = \App\Support\SectionBackgroundService::craftFeatureImage($about ?? null);

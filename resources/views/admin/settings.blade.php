@@ -123,6 +123,11 @@
                                             <h6 class="mb-3">Homepage and contact page wording</h6>
                                             @include('admin.includes.landing-copy-fields', ['group' => 'contact', 'data' => $data])
                                         </div>
+                                        <div class="col-12">
+                                            <hr>
+                                            <h6 class="mb-3">Work with us — two paths (above Get in Touch)</h6>
+                                            @include('admin.includes.landing-copy-fields', ['group' => 'paths', 'data' => $data])
+                                        </div>
                                         @php
                                             $contactHeader = (array) ($pageHeaderStore['contact'] ?? []);
                                         @endphp

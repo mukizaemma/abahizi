@@ -69,6 +69,7 @@
                 el.textContent = finalText;
                 return;
             }
+            el.textContent = '0';
             var start = null;
             function frame(ts) {
                 if (start === null) {

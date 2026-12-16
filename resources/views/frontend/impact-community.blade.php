@@ -10,11 +10,7 @@
         'caption' => \App\Support\SiteCopy::get('impact_community_lead'),
     ])
 
-    @include('frontend.includes.impact-pillars', [
-        'heading' => 'Our impact pillars',
-        'lead' => \App\Support\SiteCopy::get('impact_community_lead'),
-        'tone' => 'cream',
-    ])
+    @include('frontend.includes.landing.transform')
 
     <section class="lux-section impact-detail">
         <div class="container">

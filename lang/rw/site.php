@@ -313,6 +313,7 @@ return [
         'products_lead' => 'Ubuziranenge ubona. Intego wumva.',
         'products_view_more' => 'Reba Imifuka Yacu',
         'product_view' => 'Reba Ibisobanuro',
+        'product_zoom' => 'Reba Ifoto Nini',
         'product_1_title' => 'Umufuka Munini',
         'product_1_info' => 'Umufuka w\'umunsi wose, urangijwe n\'intoki kugira ngo urambe.',
         'product_2_title' => 'Umufuka w\'Iburiri',
@@ -433,6 +434,43 @@ return [
         'own_point_3' => 'Inzira kuva ku buhanga kugeza ku buyobozi n\'ubunyamuryango',
         'own_cta' => 'Reba gushimangira abakozi',
         'own_media_alt' => 'Abahanga ba Abahizi CBC mu ruganda rwa Masoro',
+
+        // Meet the Heroines (B7/B8) — please have a native speaker review
+        'heroines_eyebrow' => 'Menya Intwari',
+        'heroines_title' => 'Buri gikapu gifite inkuru y’umugore.',
+        'heroines_lead' => 'Inyuma ya buri rudodo hari umunyabukorikori wubaka ejo hazaza h’umuryango we. Dore zimwe mu nkuru zabo.',
+        'heroines_cta' => 'Soma inkuru ye',
+        'heroines_all' => 'Izindi nkuru',
+        'film_play' => 'Reba filime',
+        // Ownership model (B9)
+        'model_eyebrow' => 'Uko dukora',
+        'model_title' => 'Ni iby’abagore bakora ibikapu.',
+        'model_lead' => 'Abahizi si umushinga w’ubugiraneza. Ni ubucuruzi bw’abanyabukorikori bayo, bityo buri tegeko ryongerera imbaraga abantu n’agace bigikora.',
+        'model_1_title' => 'Abanyabukorikori',
+        'model_2_title' => 'Ni abanyamuryango ba koperative',
+        'model_3_title' => 'Koperative ifite uruganda',
+        'model_4_title' => 'Inyungu igaruka iwabo',
+        'model_cta' => 'Reba ingaruka nziza',
+        // Credentials strip (B10)
+        'cred_4_title' => 'Ni iby’abakozi',
+
+        // Partner quotes / paths / transform — please have a native speaker review
+        'quotes_eyebrow' => 'Mu magambo yabo',
+        'quotes_title' => 'Icyo abakiriya n’abafatanyabikorwa bacu batuvugaho.',
+        'paths_eyebrow' => 'Korana natwe',
+        'paths_title' => 'Inzira ebyiri zo kuba umwe muri iyi nkuru.',
+        'path_brand_label' => 'Ku bigo by’imideli',
+        'path_partner_label' => 'Ku bafatanyabikorwa n’abaterankunga',
+        'transform_family_title' => 'Imibereho myiza y’umuryango',
+        'transform_education_title' => 'Kubona uburezi',
+        'transform_home_title' => 'Kuvugurura amazu',
+        'transform_meet' => 'Menya :name',
+    ],
+    'heroines' => [
+        'source_label' => 'Isoko',
+        'close' => 'Funga inkuru',
+        'before' => 'Mbere',
+        'now' => 'Ubu',
     ],
     'products_page' => [
         'header_caption' => 'Imifuka yakozwe i Masoro ku masosiyete akeneye ubuziranenge—no ku bafatanyabikorwa b\'ahantu bashobora gufasha kuyikora.',

@@ -1,6 +1,6 @@
 @extends('layouts.frontbase')
 
-@section('title', 'Home Page')
+@section('title', $program->title ?? 'Programs')
 
 @section('content')
 

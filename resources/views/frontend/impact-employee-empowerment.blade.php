@@ -10,12 +10,6 @@
         'caption' => \App\Support\SiteCopy::get('impact_empower_lead'),
     ])
 
-    @include('frontend.includes.impact-pillars', [
-        'heading' => 'Our impact pillars',
-        'lead' => \App\Support\SiteCopy::get('impact_empower_lead'),
-        'tone' => 'cream',
-    ])
-
     @include('frontend.includes.luxury.artisan-journey')
 
     @include('frontend.includes.bottom')

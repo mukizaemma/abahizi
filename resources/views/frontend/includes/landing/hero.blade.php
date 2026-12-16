@@ -162,7 +162,7 @@
             <ul class="lh-hero__bar-list lh-hero__bar-list--stats" style="--lh-bar-count: {{ max(count($barItems), 1) }}">
                 @foreach($barItems as $item)
                     @php
-                        $statValue = (string) ($item['value'] ?? '');
+                        $statValue = \App\Support\ImpactStats::display((string) ($item['value'] ?? ''));
                         $counterTarget = \App\Support\ImpactStats::counterTarget($statValue);
                     @endphp
                     <li>
@@ -171,7 +171,7 @@
                                 class="lh-hero__bar-value"
                                 data-lh-counter-target="{{ $counterTarget }}"
                                 data-lh-counter-final="{{ $statValue }}"
-                            >{{ $counterTarget > 0 ? '0' : $statValue }}</span>
+                            >{{ $statValue }}</span>
                             <span class="lh-hero__bar-label">{{ $item['label'] }}</span>
                         </a>
                     </li>
