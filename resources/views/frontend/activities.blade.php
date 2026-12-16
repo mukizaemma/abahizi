@@ -1,5 +1,9 @@
 @extends('layouts.frontbase')
 
+@if(!empty($program->description ?? null))
+    @section('meta_description', \App\Support\SeoMeta::clean($program->description))
+@endif
+
 @section('title', $program->title ?? 'Programs')
 
 @section('content')

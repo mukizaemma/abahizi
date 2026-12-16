@@ -124,13 +124,23 @@
                             <label class="form-label">Story</label>
                             <textarea rows="10" class="form-control" name="body" data-editor="rich" data-editor-modal="true" placeholder="Write the update...">{{ old('body') }}</textarea>
                         </div>
+                        <div class="col-lg-8">
+                            <label class="form-label">Short summary <small class="text-muted">(optional)</small></label>
+                            <textarea class="form-control" rows="2" name="excerpt" maxlength="300" placeholder="Shown on update cards and when the link is shared.">{{ old('excerpt') }}</textarea>
+                        </div>
+                        <div class="col-lg-4">
+                            <label class="form-label">Date shown on the update</label>
+                            <input type="date" name="published_on" class="form-control" value="{{ old('published_on') }}">
+                            <small class="text-muted">Empty means today.</small>
+                        </div>
                         <div class="col-lg-6">
-                            <label class="form-label">Cover image</label>
+                            <label class="form-label">Cover photo</label>
                             <input type="file" name="image" class="form-control" accept="image/*">
                         </div>
                         <div class="col-lg-6">
-                            <label class="form-label">Event gallery (optional, multiple)</label>
+                            <label class="form-label">Gallery photos <small class="text-muted">(optional, select several at once)</small></label>
                             <input type="file" class="form-control" name="gallery[]" accept="image/*" multiple>
+                            <input type="text" class="form-control mt-2" name="new_gallery_caption" maxlength="255" placeholder="Caption for these photos (optional)" value="{{ old('new_gallery_caption') }}">
                         </div>
                     </div>
                     <div class="mt-4 d-flex flex-wrap gap-2">

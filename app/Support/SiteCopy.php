@@ -221,6 +221,33 @@ class SiteCopy
                     'impact_cta_community' => ['label' => 'Secondary button', 'type' => 'text'],
                 ],
             ],
+            'updates_page' => [
+                'label' => 'Update (article) pages',
+                'help' => 'Labels shown on every single update page.',
+                'fields' => [
+                    'updates_back' => ['label' => 'Back link', 'type' => 'text', 'lang' => 'site.updates.back'],
+                    'updates_by' => ['label' => 'Author prefix', 'type' => 'text', 'lang' => 'site.updates.by'],
+                    'updates_share' => ['label' => 'Share label', 'type' => 'text', 'lang' => 'site.updates.share'],
+                    'updates_gallery' => ['label' => 'Photo gallery heading', 'type' => 'text', 'lang' => 'site.updates.gallery'],
+                    'updates_photos' => ['label' => 'Word after the photo count', 'type' => 'text', 'lang' => 'site.updates.photos'],
+                    'updates_more' => ['label' => 'More updates heading', 'type' => 'text', 'lang' => 'site.updates.more_title'],
+                ],
+            ],
+            'impact_page' => [
+                'label' => 'Impact page — headline figure, timeline & report',
+                'help' => 'Headline figure: the number (1–4) of the impact statistic to feature. Timeline: one milestone per line, written as  year | title | text.',
+                'fields' => [
+                    'impact_headline_eyebrow' => ['label' => 'Headline small heading', 'type' => 'text'],
+                    'impact_headline_stat' => ['label' => 'Featured statistic (1–4)', 'type' => 'text'],
+                    'impact_headline_text' => ['label' => 'Headline supporting text', 'type' => 'textarea', 'rows' => 2],
+                    'impact_timeline_eyebrow' => ['label' => 'Timeline small heading', 'type' => 'text'],
+                    'impact_timeline_title' => ['label' => 'Timeline title', 'type' => 'text'],
+                    'impact_timeline' => ['label' => 'Timeline milestones (year | title | text, one per line)', 'type' => 'textarea', 'rows' => 7],
+                    'impact_report_eyebrow' => ['label' => 'Report card small heading', 'type' => 'text'],
+                    'impact_report_cta' => ['label' => 'Report download button', 'type' => 'text'],
+                    'impact_report_all' => ['label' => 'All reports link', 'type' => 'text'],
+                ],
+            ],
             'impact_hub' => [
                 'label' => 'Impact hub cards',
                 'help' => 'The three cards on the Impact landing page.',

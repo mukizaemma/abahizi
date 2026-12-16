@@ -1,5 +1,10 @@
 @extends('layouts.frontbase')
 
+@section('meta_description', \App\Support\SeoMeta::clean($product->description ?? ''))
+@if(!empty($product->image))
+    @section('og_image', asset('storage/' . ltrim($product->image, '/')))
+@endif
+
 @section('title', $product->title)
 
 @section('content')

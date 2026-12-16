@@ -1,5 +1,11 @@
 @extends('layouts.frontbase')
 
+@section('title', $event->title)
+@section('meta_description', \App\Support\SeoMeta::clean($event->description ?? ''))
+@if(!empty($event->image))
+    @section('og_image', asset('storage/images/events') . $event->image)
+@endif
+
 @section('content')
 
         @include('frontend.includes.page-header', [

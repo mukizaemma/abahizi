@@ -92,7 +92,7 @@
                                         </div>
                                         <div class="col-12">
                                             <label class="form-label">Core values list</label>
-                                            <p class="text-muted small mb-2">Add each value as a list item. They appear as cards on Our Story and Mission &amp; Vision.</p>
+                                            <p class="text-muted small mb-2">Add each value as a list item. They appear as cards on Our Story and Mission &amp; Vision. To add a short line under a value, write it as <em>Value — short line</em> (for example “Dignity — Every artisan is treated with respect”). A value with the same name as one of the three homepage values uses that value’s text automatically.</p>
                                             <textarea rows="8" class="form-control" name="values" data-editor="rich" placeholder="Add each core value as a list item">{!! $valuesHtml !!}</textarea>
                                         </div>
                                         <input type="hidden" name="mission" value="{{ $data->mission }}">

@@ -58,24 +58,36 @@
                         <p class="ho-intro">The public website and the admin panel now work as one system. Your team can change text, photos, products, and settings in a browser. After you click Save, visitors see the update.</p>
                         <div class="ho-grid ho-grid--3">
                             <article class="ho-card">
-                                <h3>New homepage</h3>
-                                <p>A full-height photo with a large heading and two buttons at the bottom. Impact stats, products, and contact are editable from the admin.</p>
+                                <h3>Homepage that tells the story</h3>
+                                <p>Full-screen banner, credentials strip, Our Story, products, “Meet the Heroines” stories and films, the ownership model, impact numbers, values, partner quotes, and two clear paths: one for brands, one for partners and donors.</p>
                             </article>
                             <article class="ho-card">
                                 <h3>Factory &amp; products</h3>
-                                <p>Each factory admin tab is a public section: overview and process, what we offer, community impact, training, and gallery. The product catalog can be shown or hidden.</p>
+                                <p>Each factory admin tab is a public section: overview and process, what we offer, community impact, training, and gallery. The production steps can show a photo each. The product catalog can be shown or hidden.</p>
                             </article>
                             <article class="ho-card">
                                 <h3>Impact &amp; community</h3>
-                                <p>Impact numbers, community initiatives, testimonials, and downloadable impact reports.</p>
+                                <p>A featured impact figure, a timeline of milestones, the latest impact report, community initiatives with family, education and home themes, testimonials, and downloadable reports.</p>
+                            </article>
+                            <article class="ho-card">
+                                <h3>Updates with galleries</h3>
+                                <p>News stories with a cover photo, summary, chosen date, and a captioned photo gallery below the story.</p>
+                            </article>
+                            <article class="ho-card">
+                                <h3>Found and shared</h3>
+                                <p>Each page has its own search description. Links shared on WhatsApp, LinkedIn or Facebook show a title, summary and photo. Search engines are told who Abahizi is and where it is.</p>
+                            </article>
+                            <article class="ho-card">
+                                <h3>Fast on mobile</h3>
+                                <p>Large photos are shrunk on upload, and the site serves lighter copies of photos to visitors, so pages load faster on mobile data.</p>
+                            </article>
+                            <article class="ho-card">
+                                <h3>Easy editing</h3>
+                                <p>Almost every heading, text and photo is editable. After saving you stay on the same page and tab. Many photos can be uploaded at once.</p>
                             </article>
                             <article class="ho-card">
                                 <h3>Brand look</h3>
                                 <p>The site uses the logo colours: yellow, black, and white. You can change colours and fonts under Site settings → Colors.</p>
-                            </article>
-                            <article class="ho-card">
-                                <h3>Media library</h3>
-                                <p>Reuse photos already on the site, upload a new file, or let the system shrink large images automatically.</p>
                             </article>
                             <article class="ho-card">
                                 <h3>Request inbox</h3>
@@ -131,10 +143,14 @@
                             <ol class="ho-steps">
                                 <li><strong>Sign in</strong> with the email and password on the Log in tab. You land in the dashboard.</li>
                                 <li><strong>Open the menu.</strong> On a computer it is on the left. On a phone, tap the menu icon at the top left, then choose a page.</li>
-                                <li><strong>Edit and save.</strong> Type new text or choose a photo, then tap Save. This is the same on every page.</li>
+                                <li><strong>Edit and save.</strong> Type new text or choose a photo, then tap Save. This is the same on every page. After saving you stay on the same page and tab.</li>
                                 <li><strong>Check the public site</strong> in another tab and refresh. What you saved is what visitors see.</li>
                             </ol>
-                            <p class="ho-callout">Add extra people under <strong>Users</strong> so more than one person can manage the site. Day-to-day publishing does not need a developer.</p>
+                            <p class="ho-callout">Add extra people under <strong>Users</strong> so more than one person can manage the site. Day-to-day publishing does not need a developer. A short step-by-step guide is also inside the admin, under <strong>User guide</strong> at the top of the menu.</p>
+                            <ul class="ho-list">
+                                <li>An empty text field shows the original default wording.</li>
+                                <li>Type a single dash (<code>-</code>) in a heading field to hide that line on the site.</li>
+                            </ul>
                         </div>
 
                         <div class="ho-subpanel" data-ho-subpanel="content" hidden>
@@ -143,22 +159,32 @@
                                 <article class="ho-guide-item">
                                     <p class="ho-guide-item__need">Logo, phones, email, map, colours, fonts</p>
                                     <p class="ho-guide-item__menu">Site settings</p>
-                                    <p>Edit the fields and save. Open the <strong>Colors</strong> tab to change accent, text, and muted colours, plus the fonts. Refresh the public site to see the new look.</p>
+                                    <p>Edit the fields and save. Open the <strong>Colors</strong> tab to change accent, text, and muted colours, plus the fonts. Phone, email and address also appear in the footer.</p>
                                 </article>
                                 <article class="ho-guide-item">
-                                    <p class="ho-guide-item__need">Homepage heading and background</p>
+                                    <p class="ho-guide-item__need">“Work with us” block (brands and partners)</p>
+                                    <p class="ho-guide-item__menu">Site settings → Contacts</p>
+                                    <p>Edit both paths: label, title, bullet points and button. Each button opens the contact form with the right topics already ticked.</p>
+                                </article>
+                                <article class="ho-guide-item">
+                                    <p class="ho-guide-item__need">Homepage banner, headline and buttons</p>
                                     <p class="ho-guide-item__menu">Homepage hero</p>
-                                    <p>Set the heading and choose sliding images, one banner, or a video. The public homepage shows the heading and two buttons over the photo. A subheading in the admin is optional and is not shown on the homepage.</p>
+                                    <p>Set the headline and choose sliding images, one photo, or a video. The four short facts under the banner are in the <strong>Credentials strip</strong> box on the same screen.</p>
                                 </article>
                                 <article class="ho-guide-item">
-                                    <p class="ho-guide-item__need">“Craft with purpose” and “Quality you can scale” photos</p>
-                                    <p class="ho-guide-item__menu">About &amp; story → Homepage &amp; section photos</p>
-                                    <p>Open that tab. Each field is named after the heading on the homepage. Upload the photo, save, then refresh the public homepage.</p>
+                                    <p class="ho-guide-item__need">Our Story, mission, vision and values</p>
+                                    <p class="ho-guide-item__menu">About &amp; homepage</p>
+                                    <p>Each tab has its own Save button. Write each core value as “Title — one-line meaning”.</p>
                                 </article>
                                 <article class="ho-guide-item">
-                                    <p class="ho-guide-item__need">About story and stats</p>
-                                    <p class="ho-guide-item__menu">About &amp; story</p>
-                                    <p>Update the story and numbers. Large homepage photos are on the <em>Homepage &amp; section photos</em> tab, not under Project background.</p>
+                                    <p class="ho-guide-item__need">Impact numbers (jobs, families, training hours)</p>
+                                    <p class="ho-guide-item__menu">About &amp; homepage → Impact numbers</p>
+                                    <p>Change figures and labels, or add rows. They appear on the homepage impact band and the Impact page.</p>
+                                </article>
+                                <article class="ho-guide-item">
+                                    <p class="ho-guide-item__need">Impact cards, ownership model, Impact page timeline</p>
+                                    <p class="ho-guide-item__menu">Impact pillars</p>
+                                    <p>Cards for health, education and so on; the homepage “how the money flows” steps; the featured figure, timeline and report card on the Impact page; and the three Community themes.</p>
                                 </article>
                                 <article class="ho-guide-item">
                                     <p class="ho-guide-item__need">Factory page sections</p>
@@ -166,76 +192,88 @@
                                     <p>Each tab is a public section: intro and process, what we offer, community impact, training, and gallery photos.</p>
                                 </article>
                                 <article class="ho-guide-item">
-                                    <p class="ho-guide-item__need">Partner names, logos, and homepage photo</p>
-                                    <p class="ho-guide-item__menu">Partners</p>
-                                    <p>Add each organisation and a logo. These names can be used when you want a partners list on the site later.</p>
+                                    <p class="ho-guide-item__need">Homepage product cards and catalog</p>
+                                    <p class="ho-guide-item__menu">Products</p>
+                                    <p>Homepage cards and Our Craft titles are under <strong>Homepage cards</strong>. Real catalog products, categories, and the Products page gallery are on the same menu.</p>
                                 </article>
                                 <article class="ho-guide-item">
-                                    <p class="ho-guide-item__need">Custom Handbags, Totes, Pouches (homepage cards)</p>
-                                    <p class="ho-guide-item__menu">Products → Homepage cards</p>
-                                    <p>At the top of the Products page, upload three photos and optional titles. These appear on the homepage even when you have nothing to sell in the catalog. Real catalog products are listed below that and stay on the Products page. Portrait photos about 900×1200 work well.</p>
+                                    <p class="ho-guide-item__need">Artisan stories, films, partner quotes</p>
+                                    <p class="ho-guide-item__menu">Testimonials</p>
+                                    <p>Published stories become “Meet the Heroines” on the homepage. The films (YouTube links) and up to four partner quotes are in the boxes on the same screen.</p>
                                 </article>
                                 <article class="ho-guide-item">
-                                    <p class="ho-guide-item__need">Impact numbers</p>
-                                    <p class="ho-guide-item__menu">Our impact</p>
-                                    <p>Add titles and numbers. They appear on the homepage impact band.</p>
+                                    <p class="ho-guide-item__need">Community initiatives</p>
+                                    <p class="ho-guide-item__menu">Community programs</p>
+                                    <p>Add each initiative with a story, cover photo and gallery.</p>
                                 </article>
                                 <article class="ho-guide-item">
                                     <p class="ho-guide-item__need">PDF reports</p>
                                     <p class="ho-guide-item__menu">Impact reports</p>
-                                    <p>Upload a report and it appears on the public reports page.</p>
+                                    <p>Upload a report with its PDF and photos. The newest one is also featured on the Impact page.</p>
                                 </article>
                                 <article class="ho-guide-item">
-                                    <p class="ho-guide-item__need">Team and testimonials</p>
-                                    <p class="ho-guide-item__menu">Our team / Testimonials</p>
-                                    <p>Add, edit, or hide people and quotes.</p>
+                                    <p class="ho-guide-item__need">News</p>
+                                    <p class="ho-guide-item__menu">Updates</p>
+                                    <p>See <em>Publish news</em>.</p>
                                 </article>
                                 <article class="ho-guide-item">
-                                    <p class="ho-guide-item__need">Footer phones, email, and explore links</p>
-                                    <p class="ho-guide-item__menu">Site settings</p>
-                                    <p>Phone, email, and address appear under Visit us in the footer. The footer also lists Factory, Products, Impact, Empowerment, Reports, and Updates.</p>
+                                    <p class="ho-guide-item__need">Team</p>
+                                    <p class="ho-guide-item__menu">Our team</p>
+                                    <p>Add, replace, reorder, or hide people.</p>
+                                </article>
+                                <article class="ho-guide-item">
+                                    <p class="ho-guide-item__need">Page banners (photo and title at the top of each page)</p>
+                                    <p class="ho-guide-item__menu">The screen for that page</p>
+                                    <p>Each page’s banner is in the <strong>Public page header</strong> box on its own admin screen. Site settings → Default header is only the fallback.</p>
                                 </article>
                             </div>
                         </div>
 
                         <div class="ho-subpanel" data-ho-subpanel="homephotos" hidden>
-                            <p class="ho-intro">Match the heading you see on the homepage with the admin page below. After you save, refresh the public site.</p>
+                            <p class="ho-intro">Match the homepage section with the admin screen below. After you save, refresh the public site.</p>
                             <div class="ho-guide-list">
                                 <article class="ho-guide-item">
-                                    <p class="ho-guide-item__need">Built for partners who care how things are made</p>
-                                    <p class="ho-guide-item__menu">Products</p>
-                                    <p>The three cards (for example Custom Handbags, Totes, Pouches) are <strong>Homepage cards</strong> at the top of the Products page — not catalog items. Upload a photo for each card. You do not need products for sale. Use a portrait photo, about 900×1200. Grey 370 × 300 boxes mean those card photos have not been set yet.</p>
-                                </article>
-                                <article class="ho-guide-item">
-                                    <p class="ho-guide-item__need">Craft with purpose. (photo on the right)</p>
-                                    <p class="ho-guide-item__menu">About &amp; story → Homepage &amp; section photos</p>
-                                    <p>Upload under <strong>Homepage: “Craft with purpose” photo</strong>. Landscape, about 1200×960. This is separate from the Our Factory page photo.</p>
-                                </article>
-                                <article class="ho-guide-item">
-                                    <p class="ho-guide-item__need">Quality you can scale. Impact you can measure. (photo on the left)</p>
-                                    <p class="ho-guide-item__menu">About &amp; story → Homepage &amp; section photos</p>
-                                    <p>Upload under <strong>Homepage: “Quality you can scale” photo</strong>. A taller portrait crop works well, about 900×1200.</p>
-                                </article>
-                                <article class="ho-guide-item">
-                                    <p class="ho-guide-item__need">Impact numbers band</p>
-                                    <p class="ho-guide-item__menu">About &amp; story → Homepage &amp; section photos</p>
-                                    <p>Upload under <strong>Homepage: Impact band photo</strong>. Use a wide photo, 1920×875 or larger. The numbers themselves are edited under <strong>Our impact</strong>.</p>
-                                </article>
-                                <article class="ho-guide-item">
-                                    <p class="ho-guide-item__need">Top homepage heading photo</p>
+                                    <p class="ho-guide-item__need">Banner (top of the homepage)</p>
                                     <p class="ho-guide-item__menu">Homepage hero</p>
-                                    <p>The full-screen photo behind the main heading is set here, not under About.</p>
+                                    <p>Sliding photos, one photo, or a video. Landscape, 1920×1080 or larger.</p>
+                                </article>
+                                <article class="ho-guide-item">
+                                    <p class="ho-guide-item__need">Our Story photo (or three-photo collage)</p>
+                                    <p class="ho-guide-item__menu">About &amp; homepage → Section photos</p>
+                                    <p>Upload <strong>Homepage story photo</strong>, landscape about 1200×960. When at least three different photos are available (this photo, the Our Story images, and factory gallery photos), the block shows a collage of three.</p>
+                                </article>
+                                <article class="ho-guide-item">
+                                    <p class="ho-guide-item__need">Product cards</p>
+                                    <p class="ho-guide-item__menu">Products → Homepage cards</p>
+                                    <p>Three portrait photos, about 900×1200. These are not catalog items.</p>
+                                </article>
+                                <article class="ho-guide-item">
+                                    <p class="ho-guide-item__need">Meet the Heroines</p>
+                                    <p class="ho-guide-item__menu">Testimonials</p>
+                                    <p>The photo of each published story. Without a photo the card shows the person’s initials. The films use their YouTube picture.</p>
+                                </article>
+                                <article class="ho-guide-item">
+                                    <p class="ho-guide-item__need">Impact band</p>
+                                    <p class="ho-guide-item__menu">About &amp; homepage → Section photos</p>
+                                    <p><strong>Homepage impact photos</strong>, wide, 1920×875 or larger. The numbers are on the Impact numbers tab.</p>
+                                </article>
+                                <article class="ho-guide-item">
+                                    <p class="ho-guide-item__need">Follow Our Journey (three photos)</p>
+                                    <p class="ho-guide-item__menu">Site gallery</p>
+                                    <p>The three newest Site gallery photos.</p>
                                 </article>
                             </div>
-                            <p class="ho-callout">If two homepage blocks still show the same workshop photo, give each field its own file on the Homepage &amp; section photos tab.</p>
+                            <p class="ho-callout">Real photos of your artisans and factory make the strongest impression. Replace any stock or placeholder photo as soon as you have your own.</p>
                         </div>
 
                         <div class="ho-subpanel" data-ho-subpanel="news" hidden>
                             <ol class="ho-steps">
                                 <li>Open <strong>Updates</strong> in the admin menu.</li>
-                                <li>Add a story: title, article text, and a cover image.</li>
-                                <li>Attach extra photos if you want a gallery on that story.</li>
+                                <li>Add a story: title, story text, and a cover photo. Add a short summary if you like — it is shown on update cards and when the link is shared.</li>
+                                <li>Pick the date to show on the update, or leave it empty for today.</li>
+                                <li>Select several gallery photos at once and add a caption. They appear below the story.</li>
                                 <li>Publish it. It appears on <a href="{{ route('posts') }}">Updates</a> and on the homepage.</li>
+                                <li>Open it again with <strong>Edit</strong> to change any text, edit or delete single gallery photos, remove the cover, or use <strong>View on site</strong>.</li>
                                 <li>Unpublish or delete it later from the same list. No developer is required.</li>
                             </ol>
                         </div>
@@ -245,7 +283,7 @@
                             <div class="ho-grid ho-grid--3">
                                 <article class="ho-card">
                                     <h3>Upload new</h3>
-                                    <p>Choose a file from your computer. If it is larger than 700 KB, the admin resizes it before saving.</p>
+                                    <p>Choose one or several files. Anything larger than 700 KB is resized automatically before saving. Transparent logos stay transparent.</p>
                                 </article>
                                 <article class="ho-card">
                                     <h3>Choose from library</h3>
@@ -256,7 +294,7 @@
                                     <p>See every file, where it is used, replace a photo everywhere, or delete unused files.</p>
                                 </article>
                             </div>
-                            <p class="ho-callout">Landscape photos around 1920×1080 work well for heroes. Portrait photos around 900×1200 work well for homepage product cards and the “Quality you can scale” photo.</p>
+                            <p class="ho-callout">Landscape photos around 1920×1080 work well for banners. Portrait photos around 900×1200 work well for homepage product cards. Visitors are sent a lighter copy of each photo automatically, so pages stay fast on mobile data.</p>
                         </div>
                     </section>
 
@@ -267,7 +305,7 @@
                             <article class="ho-card">
                                 <h3>What the visitor does</h3>
                                 <ol class="ho-steps ho-steps--compact">
-                                    <li>Opens Contact, a product order form, or Get involved.</li>
+                                    <li>Opens Contact, a product order form, or Get involved. The homepage “Work with us” buttons open Contact with brand or partner topics already ticked.</li>
                                     <li>Enters name, phone, email, and message.</li>
                                     <li>Taps <strong>Submit with WhatsApp</strong> or <strong>Submit via Email</strong>.</li>
                                     <li>Sees a confirmation on the page.</li>
@@ -292,6 +330,8 @@
                             <ul class="ho-list">
                                 <li>The demo at <strong>web.iremetech.com</strong> moves to <strong>abahizirwanda.org</strong>.</li>
                                 <li>The developer will need <strong>cPanel access</strong> (hosting login) to migrate files, the database, and email settings.</li>
+                                <li>On the server, a scheduled task (cron) is set up so lighter copies of new photos are made every hour.</li>
+                                <li>The live site’s Site settings should be checked: real address, phone, email and social links, which also appear in search results and link previews.</li>
                                 <li>Source code can be shared when you need it — for backup, another developer, or your archive.</li>
                                 <li>The developer stays available for future upgrades, training, and fixes. You are not left alone after go-live.</li>
                             </ul>

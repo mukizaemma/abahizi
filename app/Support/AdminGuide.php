@@ -33,11 +33,11 @@ class AdminGuide
                     ],
                     [
                         'title' => 'Save often',
-                        'body' => 'Use the Save button on that screen. After saving, open the public website in another tab to check the change. If a field is left empty, visitors still see the original default wording.',
+                        'body' => 'Use the Save button on that screen. After saving you stay on the same page and the same tab, so you can keep working. Open the public website in another tab to check the change. If a field is left empty, visitors still see the original default wording. Type a single dash (-) in a heading field to hide that line.',
                     ],
                     [
                         'title' => 'Photos',
-                        'body' => 'Upload photos on the same screen as the text. Site gallery feeds the homepage “Follow Our Journey” strip (newest three photos) and the public Gallery page. Media library is a file store, not a public page.',
+                        'body' => 'Upload photos on the same screen as the text. Any photo over 700 KB is made smaller automatically, so you can upload straight from a phone or camera. Where a section holds several photos (galleries, updates, products), you can select many files at once. Media library is a file store, not a public page.',
                     ],
                 ],
                 'manage_route' => null,
@@ -56,7 +56,7 @@ class AdminGuide
                     ],
                     [
                         'title' => 'Contacts',
-                        'body' => 'Address, email, phones, social links, and the map code. Homepage “Get in touch” titles and the Contact page banner are also here — not on a separate copy page.',
+                        'body' => 'Address, email, phones, social links, and the map code. Homepage “Get in touch” titles, the Contact page banner, and the homepage “Work with us” block (one path for brands, one for partners and donors) are also here. Both paths open the contact form with the right topic already ticked.',
                     ],
                     [
                         'title' => 'Visibility',
@@ -86,8 +86,8 @@ class AdminGuide
                         'body' => 'Use sliding images, one still photo, or a video. Sliding images come from the slides you add below the hero form. With sliding images, keep one static headline (best for brand memory) or rotate each slide’s headline and subheadline with the photo.',
                     ],
                     [
-                        'title' => 'Impact strip',
-                        'body' => 'The dark strip under the banner shows Impact numbers (jobs, families, bags exported, and any others you add). Edit those on About & homepage → Impact numbers. Impact pillars stay on their own page as program cards.',
+                        'title' => 'Credentials strip',
+                        'body' => 'The four short facts just under the banner (B Corp, employee-owned, and so on) are edited in the “Credentials strip” box on this screen.',
                     ],
                 ],
                 'manage_route' => 'slides',
@@ -125,7 +125,15 @@ class AdminGuide
                     ],
                     [
                         'title' => 'Impact numbers vs pillars',
-                        'body' => 'Large stats (jobs, families, training hours) are on Impact numbers — rename labels, change figures, and add extra rows. Those numbers fill the homepage banner strip. Health, education, and similar cards are on Impact pillars.',
+                        'body' => 'Large stats (jobs, families, training hours) are on Impact numbers — rename labels, change figures, and add extra rows. They fill the homepage impact band and the Impact page. Health, education, and similar cards are on Impact pillars.',
+                    ],
+                    [
+                        'title' => 'Core values',
+                        'body' => 'Write each value as “Title — one-line meaning”, for example “Integrity — we do what we say”. The site shows the title large and the meaning underneath.',
+                    ],
+                    [
+                        'title' => 'Section photos',
+                        'body' => 'This tab holds the homepage story photo, the impact-band photos, and the backgrounds behind values and mission. Each field says where it appears. If three different photos are set, the homepage story shows them as a three-photo collage.',
                     ],
                 ],
                 'manage_route' => 'about',
@@ -141,6 +149,10 @@ class AdminGuide
                     [
                         'title' => 'Match the public sections',
                         'body' => 'Overview, What we offer, Community impact, Training, and Gallery each match a block visitors see. Fill only the tab you need, then save.',
+                    ],
+                    [
+                        'title' => 'Gallery photos and the process steps',
+                        'body' => 'Add several gallery photos at once. When there are at least as many gallery photos as production steps, the “how we work” steps show one photo each.',
                     ],
                     [
                         'title' => 'Page banner',
@@ -163,7 +175,7 @@ class AdminGuide
                     ],
                     [
                         'title' => 'Catalog vs gallery',
-                        'body' => 'Final products are sellable items with descriptions. Products page gallery is extra photos on /products. Homepage bag photos and Our Craft titles are on Homepage cards. Categories group the catalog. Product story is a longer article if you use one.',
+                        'body' => 'Final products are sellable items with descriptions and several photos each. Products page gallery is extra photos on /products — you can add several at once. Homepage bag photos and Our Craft titles are on Homepage cards. Categories group the catalog. Product story is a longer article if you use one.',
                     ],
                     [
                         'title' => 'Show or hide the page',
@@ -178,7 +190,7 @@ class AdminGuide
                 'slug' => 'impact',
                 'title' => 'Impact pillars',
                 'minutes' => 3,
-                'summary' => 'The four impact cards on the home page banner, the dark impact band, and every Impact page.',
+                'summary' => 'Impact cards, the homepage impact band and ownership model, and the Impact and Community page stories.',
                 'steps' => [
                     [
                         'title' => 'Add a pillar',
@@ -187,6 +199,14 @@ class AdminGuide
                     [
                         'title' => 'Section titles',
                         'body' => 'Homepage impact heading and buttons are on this screen, above the list. The Impact page banner is the public page header box here.',
+                    ],
+                    [
+                        'title' => 'Impact page story',
+                        'body' => 'The “Impact page” box sets the featured number (type 1–4 to pick which impact number is shown large), the timeline (one milestone per line as “year | title | text”), and the report card, which shows the newest impact report.',
+                    ],
+                    [
+                        'title' => 'Ownership model and Community themes',
+                        'body' => 'The homepage “how the money flows” steps are in the “Ownership model” box. The three themes on the Community page (family, education, home) are in the “Transform themes” box.',
                     ],
                 ],
                 'manage_route' => 'impacts.index',
@@ -235,11 +255,19 @@ class AdminGuide
                 'slug' => 'updates',
                 'title' => 'Updates',
                 'minutes' => 2,
-                'summary' => 'News and stories on the Updates page.',
+                'summary' => 'News and stories on the Updates page. Everything on an update’s page is edited on its edit screen.',
                 'steps' => [
                     [
                         'title' => 'Draft or publish',
-                        'body' => 'Write the story, add a cover photo, then save as a draft or publish. Unpublished items stay off the public site.',
+                        'body' => 'Write the title and story, add a cover photo, then save as a draft or publish. Unpublished items stay off the public site. You can set the date shown on the update; empty means today.',
+                    ],
+                    [
+                        'title' => 'Summary and sharing',
+                        'body' => 'The short summary appears on update cards and when the link is shared on WhatsApp, LinkedIn or Facebook, together with the cover photo. Leave it empty to use the start of the story.',
+                    ],
+                    [
+                        'title' => 'Photo gallery',
+                        'body' => 'Select several photos at once and give them a caption. They appear in a gallery below the story. On the edit screen you can change each caption, delete single photos, or remove the cover photo. “View on site” opens the public page.',
                     ],
                     [
                         'title' => 'Homepage journey photos',
@@ -258,7 +286,7 @@ class AdminGuide
                 'steps' => [
                     [
                         'title' => 'Add as many as you like',
-                        'body' => 'Upload photos here. The public Gallery page shows all of them. The homepage “Follow Our Journey” section always shows only the three newest. Rows marked “Shown on homepage” are those three.',
+                        'body' => 'Upload photos here — select several at once; the caption you type is used for each of them. The public Gallery page shows all of them. The homepage “Follow Our Journey” section always shows only the three newest. Rows marked “Shown on homepage” are those three.',
                     ],
                     [
                         'title' => 'Click to enlarge',
@@ -296,11 +324,19 @@ class AdminGuide
                 'slug' => 'testimonials',
                 'title' => 'Testimonials',
                 'minutes' => 1,
-                'summary' => 'Quotes from partners, clients, or community members.',
+                'summary' => 'Artisan stories, the homepage “Meet the Heroines” section, films, and partner quotes.',
                 'steps' => [
                     [
-                        'title' => 'Add a quote',
-                        'body' => 'Write the quote, add a name, and a photo if you have one. These can appear on impact stories as well as the Testimonials page.',
+                        'title' => 'Artisan stories',
+                        'body' => 'Write the story, add the person’s name and a photo if you have one, and set the status to Publish. The newest published stories appear as “Meet the Heroines” on the homepage; until there are any, three default stories are shown.',
+                    ],
+                    [
+                        'title' => 'Heroines heading and films',
+                        'body' => 'The “Meet the Heroines” box sets the section heading and the two films. Paste a YouTube link for each film.',
+                    ],
+                    [
+                        'title' => 'Partner quotes',
+                        'body' => 'The “Partner quotes” box holds up to four short quotes with a name and role. They rotate on the homepage and the Testimonials page. Only use quotes the person has approved.',
                     ],
                 ],
                 'manage_route' => 'getTestimonials',

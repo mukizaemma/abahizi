@@ -200,17 +200,22 @@ class CatalogProductController extends Controller
     {
         $request->validate([
             'caption' => ['nullable', 'string', 'max:255'],
-            'image' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:4096'],
+            'image' => ['required_without:images', 'nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:4096'],
+            'images' => ['required_without:image', 'array', 'max:20'],
+            'images.*' => ['image', 'mimes:jpeg,png,jpg,gif,webp', 'max:4096'],
         ]);
 
+        $files = array_values(array_filter(array_merge((array) $request->file('images', []), [$request->file('image')])));
         $maxSort = (int) \App\Models\ProductGalleryImage::query()->max('sort_order');
-        \App\Models\ProductGalleryImage::create([
-            'caption' => trim((string) $request->input('caption')) ?: null,
-            'image' => $request->file('image')->store('images/products/page-gallery', 'public'),
-            'sort_order' => $maxSort + 1,
-        ]);
+        foreach ($files as $file) {
+            \App\Models\ProductGalleryImage::create([
+                'caption' => trim((string) $request->input('caption')) ?: null,
+                'image' => $file->store('images/products/page-gallery', 'public'),
+                'sort_order' => ++$maxSort,
+            ]);
+        }
 
-        return redirect()->route('catalogProducts.pageGallery')->with('success', 'Photo added to the products page gallery.');
+        return redirect()->route('catalogProducts.pageGallery')->with('success', count($files) === 1 ? 'Photo added to the products page gallery.' : count($files) . ' photos added to the products page gallery.');
     }
 
     public function destroyPageGallery($id)

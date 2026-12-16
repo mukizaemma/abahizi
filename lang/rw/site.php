@@ -229,6 +229,7 @@ return [
         'more_title' => 'Andi makuru',
         'gallery' => 'Ibihe by\'iki gikorwa',
         'photos' => 'amafoto',
+        'photo' => 'ifoto',
         'back' => 'Amakuru yose',
         'by' => 'Yanditswe na',
         'share' => 'Sangira',
@@ -290,6 +291,10 @@ return [
     'lang' => [
         'en' => 'English',
         'rw' => 'Kinyarwanda',
+    ],
+    'seo' => [
+        // Kinyarwanda descriptions: please have a native speaker review
+        'default' => 'Abahizi ni uruganda rw’ibikapu ruri i Masoro mu Rwanda, rufitwe n’abakozi barwo, rukorerwamo n’abagore b’abanyabukorikori.',
     ],
     'landing' => [
         'hero_title' => 'Imifuka Yakozwe n\'Intoki. Ingaruka Nyen\'ukuri. Imiryango Ikomeje.',
@@ -465,6 +470,13 @@ return [
         'transform_education_title' => 'Kubona uburezi',
         'transform_home_title' => 'Kuvugurura amazu',
         'transform_meet' => 'Menya :name',
+
+        // Impact page upgrades (C15) — please have a native speaker review
+        'impact_timeline_eyebrow' => 'Urugendo rwacu',
+        'impact_report_eyebrow' => 'Raporo iheruka',
+        'impact_report_cta' => 'Kuramo raporo',
+        'impact_report_all' => 'Raporo zose',
+        'intro_tag' => 'Bikozwe n’intoki i Masoro, mu Rwanda',
     ],
     'heroines' => [
         'source_label' => 'Isoko',

@@ -14,6 +14,12 @@
     $headerCaption = $resolved['caption'];
     $headerImageUrl = $resolved['image'];
 @endphp
+@if($headerImageUrl)
+    @section('og_image_auto', $headerImageUrl)
+@endif
+@if(!empty($headerCaption))
+    @section('meta_description_auto', \App\Support\SeoMeta::clean($headerCaption))
+@endif
 
 <section
     class="tp-breadcrumb__area tp-breadcrumb-height tp-breadcrumb__area--fullscreen tp-breadcrumb__area--no-shapes p-relative fix"

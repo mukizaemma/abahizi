@@ -38,6 +38,36 @@ class CoreValues
     }
 
     /**
+     * Split each value into a title and an optional short line.
+     * "Dignity — Every artisan is respected" or "Dignity: …" gives both parts;
+     * a bare title borrows the matching homepage value text when there is one.
+     *
+     * @param  list<string>  $items
+     * @return list<array{title: string, text: string}>
+     */
+    public static function withDescriptions(array $items): array
+    {
+        $homepage = [];
+        foreach ([1, 2, 3] as $n) {
+            $title = mb_strtolower(trim(SiteCopy::get('value_' . $n . '_title')));
+            if ($title !== '') {
+                $homepage[$title] = trim(SiteCopy::get('value_' . $n . '_text'));
+            }
+        }
+
+        return array_map(static function (string $item) use ($homepage) {
+            $parts = preg_split('/\s+[—–-]\s+|:\s+/u', $item, 2);
+            $title = trim($parts[0] ?? $item);
+            $text = trim($parts[1] ?? '');
+            if ($text === '') {
+                $text = $homepage[mb_strtolower($title)] ?? '';
+            }
+
+            return ['title' => $title, 'text' => $text];
+        }, $items);
+    }
+
+    /**
      * Turn a one-value-per-line list into HTML for the Summernote editor.
      */
     public static function listToHtml(?string $linesField): string

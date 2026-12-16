@@ -1,5 +1,10 @@
 @extends('layouts.frontbase')
 
+@section('meta_description', \App\Support\SeoMeta::clean($service->description ?? ''))
+@if(!empty($service->image))
+    @section('og_image', asset('storage/images/' . $service->image))
+@endif
+
 @section('title', $service->title)
 
 @section('content')

@@ -1,5 +1,12 @@
 @extends('layouts.frontbase')
 
+@section('title', trim(($testimony->names ?? '') . (($testimony->title ?? '') !== '' ? ' — ' . $testimony->title : '')))
+@section('meta_description', \App\Support\SeoMeta::clean($testimony->testimony ?? ''))
+@if(!empty($testimony->image))
+    @section('og_image', asset('storage/' . ltrim($testimony->image, '/')))
+@endif
+@section('og_type', 'article')
+
 @section('content')
 
         @include('frontend.includes.page-header', [

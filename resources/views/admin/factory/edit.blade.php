@@ -52,7 +52,7 @@
                                     @endif
                                 </div>
                                 <h2 class="h5 mb-2">How we work</h2>
-                                <p class="text-muted small mb-3">These become the numbered production steps on the public page. Leave a row blank to hide it.</p>
+                                <p class="text-muted small mb-3">These become the numbered production steps on the public page. Leave a row blank to hide it. Once the factory gallery has at least one photo per step, the first photos (in gallery order) illustrate the steps: photo 1 for step 1, and so on.</p>
                                 @foreach($processSteps ?? [] as $i => $step)
                                     @php
                                         $defaultProcess = __('site.factory.process_steps');
@@ -148,13 +148,13 @@
                             <p class="text-muted mb-4">Photos for the factory gallery mosaic. Landscape images (about 1200×800) work best.</p>
 
                             <div class="card mb-4 border">
-                                <div class="card-header bg-light fw-semibold">Add gallery image</div>
+                                <div class="card-header bg-light fw-semibold">Add gallery photos</div>
                                 <div class="card-body">
                                     <form action="{{ route('factory.admin.gallery.store') }}" method="POST" enctype="multipart/form-data" class="row g-3 align-items-end">
                                         @csrf
                                         <div class="col-md-5">
-                                            <label class="form-label">Image</label>
-                                            <input type="file" class="form-control" name="image" accept="image/*" required>
+                                            <label class="form-label">Photos <small class="text-muted">(select several at once)</small></label>
+                                            <input type="file" class="form-control" name="images[]" accept="image/*" multiple required>
                                         </div>
                                         <div class="col-md-5">
                                             <label class="form-label">Caption (optional)</label>

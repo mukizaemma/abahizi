@@ -15,7 +15,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        // $schedule->command('inspire')->hourly();
+        // Lighter WebP copies of new uploads (originals untouched).
+        $schedule->command('images:optimize')->hourly()->withoutOverlapping()->runInBackground();
     }
 
     /**

@@ -18,6 +18,7 @@ class News extends Model
         'title',
         'author',
         'body',
+        'excerpt',
         'slug',
         'image',
         'added_by',
@@ -61,14 +62,21 @@ class News extends Model
         return trim(preg_replace('/\s+/u', ' ', $text) ?? '');
     }
 
+    public function summaryText(): string
+    {
+        $summary = trim((string) ($this->excerpt ?? ''));
+
+        return $summary !== '' ? $summary : $this->plainBody();
+    }
+
     public function previewText(int $limit = 140): string
     {
-        return Str::limit($this->plainBody(), $limit);
+        return Str::limit($this->summaryText(), $limit);
     }
 
     public function needsReadMore(int $limit = 140): bool
     {
-        return Str::length($this->plainBody()) > $limit;
+        return Str::length($this->summaryText()) > $limit;
     }
 
     public function excerptText(int $limit = 180): string

@@ -81,16 +81,22 @@ class FactoryAdminController extends Controller
     {
         $data = $request->validate([
             'caption' => ['nullable', 'string', 'max:255'],
-            'image' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:5120'],
+            'image' => ['required_without:images', 'nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:5120'],
+            'images' => ['required_without:image', 'array', 'max:20'],
+            'images.*' => ['image', 'mimes:jpeg,png,jpg,gif,webp', 'max:5120'],
         ]);
 
-        $image = new FactoryGalleryImage();
-        $image->caption = trim((string) ($data['caption'] ?? ''));
-        $image->image = $request->file('image')->store('images/factory-gallery', 'public');
-        $image->sort_order = (int) FactoryGalleryImage::query()->max('sort_order') + 1;
-        $image->save();
+        $files = array_values(array_filter(array_merge((array) $request->file('images', []), [$request->file('image')])));
+        $sort = (int) FactoryGalleryImage::query()->max('sort_order');
+        foreach ($files as $file) {
+            $image = new FactoryGalleryImage();
+            $image->caption = trim((string) ($data['caption'] ?? ''));
+            $image->image = $file->store('images/factory-gallery', 'public');
+            $image->sort_order = ++$sort;
+            $image->save();
+        }
 
-        return redirect()->route('factory.admin.gallery')->with('success', 'Factory gallery image added.');
+        return redirect()->route('factory.admin.gallery')->with('success', count($files) === 1 ? 'Factory gallery image added.' : count($files) . ' factory gallery images added.');
     }
 
     public function updateGalleryImage(Request $request, int $id)

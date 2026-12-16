@@ -108,7 +108,7 @@
 
         <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
-        <script src="{{ asset('assets/admin/js/admin-media.js') }}?v=20260917u"></script>
+        <script src="{{ asset('assets/admin/js/admin-media.js') }}?v=20261216a"></script>
         <script>
             function initAdminAlerts() {
                 if (document.documentElement.hasAttribute('data-turbo-preview')) {
@@ -280,6 +280,72 @@
                 });
             }
 
+            // Return to the same page, tab and scroll position after saving.
+            function initAdminReturnToPlace() {
+                const RETURN_KEY = 'admin:return-place';
+                const here = window.location.pathname + window.location.search;
+
+                function activeTabTargets() {
+                    return Array.from(document.querySelectorAll('[data-bs-toggle="tab"].active, [data-bs-toggle="pill"].active'))
+                        .map((el) => el.getAttribute('data-bs-target') || el.getAttribute('href'))
+                        .filter((t) => t && t.startsWith('#'));
+                }
+
+                function remember(form) {
+                    const pane = form.closest('.tab-pane');
+                    const tabs = activeTabTargets();
+                    if (pane && pane.id && !tabs.includes('#' + pane.id)) {
+                        tabs.push('#' + pane.id);
+                    }
+                    sessionStorage.setItem(RETURN_KEY, JSON.stringify({ path: here, tabs: tabs, y: window.scrollY }));
+                }
+
+                document.querySelectorAll('form').forEach((form) => {
+                    if ((form.getAttribute('method') || 'get').toLowerCase() !== 'post' || form.dataset.returnBound) {
+                        return;
+                    }
+                    form.dataset.returnBound = '1';
+                    if (!form.querySelector('input[name="_return_to"]')) {
+                        const input = document.createElement('input');
+                        input.type = 'hidden';
+                        input.name = '_return_to';
+                        input.value = here;
+                        form.appendChild(input);
+                    }
+                    form.addEventListener('submit', () => remember(form));
+                });
+
+                // Links that change something and come back (delete photo, publish…) keep the place too.
+                document.addEventListener('click', (event) => {
+                    const link = event.target.closest && event.target.closest('a[href]');
+                    if (link && /\/(delete|remove|publish|unpublish|toggle|move)/i.test(link.getAttribute('href') || '')) {
+                        sessionStorage.setItem(RETURN_KEY, JSON.stringify({ path: here, tabs: activeTabTargets(), y: window.scrollY }));
+                    }
+                }, true);
+
+                let saved = null;
+                try {
+                    saved = JSON.parse(sessionStorage.getItem(RETURN_KEY) || 'null');
+                } catch (e) {
+                    saved = null;
+                }
+                sessionStorage.removeItem(RETURN_KEY);
+                // Only restore when we came straight back to the page that was being edited.
+                if (!saved || saved.path !== here || !window.bootstrap) {
+                    return;
+                }
+                (saved.tabs || []).forEach((target) => {
+                    const trigger = document.querySelector('[data-bs-toggle="tab"][data-bs-target="' + target + '"], [data-bs-toggle="pill"][data-bs-target="' + target + '"], [data-bs-toggle="tab"][href="' + target + '"], [data-bs-toggle="pill"][href="' + target + '"]');
+                    if (trigger) {
+                        window.bootstrap.Tab.getOrCreateInstance(trigger).show();
+                    }
+                });
+                if (saved.y > 0) {
+                    requestAnimationFrame(() => window.scrollTo({ top: saved.y, behavior: 'instant' }));
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', initAdminReturnToPlace);
             document.addEventListener('DOMContentLoaded', initAdminAlerts);
             document.addEventListener('DOMContentLoaded', initAdminSubmitFeedback);
             document.addEventListener('DOMContentLoaded', function () { initAdminSummernote(); });

@@ -2,9 +2,58 @@
 <html class="no-js" lang="{{ app()->getLocale() === 'rw' ? 'rw' : 'en' }}">
 <head>
     <meta charset="utf-8">
+    <script>
+        /* Branded intro: first page of a visit only; skipped for reduced motion. */
+        (function () {
+            try {
+                if (sessionStorage.getItem('abz-intro') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+                sessionStorage.setItem('abz-intro', '1');
+                document.documentElement.classList.add('abz-intro');
+                var done = function () { document.documentElement.classList.add('abz-intro--out'); setTimeout(function () { document.documentElement.classList.remove('abz-intro', 'abz-intro--out'); }, 500); };
+                var t = setTimeout(done, 1200);
+                window.addEventListener('load', function () { clearTimeout(t); setTimeout(done, 350); });
+            } catch (e) {}
+        })();
+    </script>
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <title>@hasSection('title')@yield('title') · {{ $setting->company ?? 'Abahizi CBC' }}@else{{ $setting->company ?? 'Abahizi CBC' }}@endif</title>
-    <meta name="description" content="@yield('meta_description', 'Premium custom handbag manufacturing in Masoro, Rwanda. B-Corp certified CMT factory delivering ethical production for global fashion brands.')">
+    @php
+        $seoSite = $setting->company ?? 'Abahizi CBC';
+        $seoDecode = fn ($v) => html_entity_decode((string) $v, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $seoTitle = trim(View::hasSection('title') ? $seoDecode(View::yieldContent('title')) . ' · ' . $seoSite : $seoSite);
+        $seoDescription = \App\Support\SeoMeta::description(
+            View::hasSection('meta_description') ? View::yieldContent('meta_description') : null,
+            View::hasSection('meta_description_auto') ? View::yieldContent('meta_description_auto') : null,
+        );
+        $seoImage = \App\Support\SeoMeta::image(
+            View::hasSection('og_image') ? trim($seoDecode(View::yieldContent('og_image'))) : null,
+            View::hasSection('og_image_auto') ? trim($seoDecode(View::yieldContent('og_image_auto'))) : null,
+            $setting ?? null,
+        );
+        $seoUrl = url()->current();
+        $seoType = View::hasSection('og_type') ? trim(View::yieldContent('og_type')) : 'website';
+    @endphp
+    <meta name="description" content="{{ $seoDescription }}">
+    <link rel="canonical" href="{{ $seoUrl }}">
+    <meta property="og:site_name" content="{{ $seoSite }}">
+    <meta property="og:type" content="{{ $seoType }}">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
+    <meta property="og:url" content="{{ $seoUrl }}">
+    <meta property="og:locale" content="{{ app()->getLocale() === 'rw' ? 'rw_RW' : 'en_US' }}">
+    @if($seoImage)
+        <meta property="og:image" content="{{ $seoImage }}">
+        <meta property="og:image:alt" content="{{ $seoTitle }}">
+    @endif
+    <meta name="twitter:card" content="{{ $seoImage ? 'summary_large_image' : 'summary' }}">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDescription }}">
+    @if($seoImage)
+        <meta name="twitter:image" content="{{ $seoImage }}">
+    @endif
+    @if(request()->routeIs('home', 'contacts'))
+        <script type="application/ld+json">{!! json_encode(\App\Support\SeoMeta::organization($setting ?? null), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+    @endif
     @stack('head')
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -28,7 +77,7 @@
     <link href="{{ asset('assets/css/luxury-demo.css') }}?v=20260917c" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('assets/css/landing-home.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/site-editorial.css') }}?v=20260917n">
-    <link rel="stylesheet" href="{{ asset('assets/css/site-polish.css') }}?v=20261216n">
+    <link rel="stylesheet" href="{{ asset('assets/css/site-polish.css') }}?v=20261216u">
 
     <!-- Non-critical CSS: load after first paint -->
     <link rel="stylesheet" href="{{ asset('assets/css/animate.css') }}" media="print" onload="this.media='all'">
@@ -98,6 +147,18 @@
 </head>
 
 <body @class(['site-editorial' => true, 'landing-home' => $isLandingHome ?? false])>
+
+    <div class="abz-intro" aria-hidden="true">
+        <div class="abz-intro__inner">
+            @if(!empty($setting->logo))
+                <img class="abz-intro__logo" src="{{asset('storage\images').($setting->logo ?? '')}}" alt="" width="140" height="70">
+            @else
+                <span class="abz-intro__word">{{ $setting->company ?? 'Abahizi' }}</span>
+            @endif
+            <span class="abz-intro__bar"><span></span></span>
+            <span class="abz-intro__tag">{{ __('site.landing.intro_tag') }}</span>
+        </div>
+    </div>
 
     <!-- back-to-top-start  -->
     <button class="scroll-top scroll-to-target" data-target="html">

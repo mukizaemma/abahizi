@@ -72,6 +72,26 @@
         });
     }
 
+    function hasTransparency(img) {
+        try {
+            var size = 64;
+            var c = document.createElement('canvas');
+            c.width = size;
+            c.height = size;
+            var cx = c.getContext('2d');
+            cx.drawImage(img, 0, 0, size, size);
+            var data = cx.getImageData(0, 0, size, size).data;
+            for (var i = 3; i < data.length; i += 4) {
+                if (data[i] < 250) {
+                    return true;
+                }
+            }
+        } catch (e) {
+            return false;
+        }
+        return false;
+    }
+
     async function compressToLimit(file) {
         if (file.size <= MAX_BYTES) {
             return { file: file, resized: false, originalSize: file.size };
@@ -81,7 +101,14 @@
         }
 
         var img = await loadImage(file);
-        var type = file.type === 'image/png' ? 'image/jpeg' : (file.type || 'image/jpeg');
+        // Transparent PNGs (logos, cut-outs) stay PNG; photos saved as PNG become JPG.
+        var keepAlpha = file.type === 'image/png' && hasTransparency(img);
+        var type = keepAlpha ? 'image/png' : (file.type === 'image/png' ? 'image/jpeg' : (file.type || 'image/jpeg'));
+        var maxEdge = 2400;
+        if (Math.max(img.width, img.height) > maxEdge) {
+            var fit = maxEdge / Math.max(img.width, img.height);
+            img = { source: img, width: img.width * fit, height: img.height * fit };
+        }
         var width = img.width;
         var height = img.height;
         var quality = 0.86;
@@ -93,14 +120,16 @@
             canvas.width = Math.max(1, Math.round(width));
             canvas.height = Math.max(1, Math.round(height));
             var ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            if (!keepAlpha) {
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+            ctx.drawImage(img.source || img, 0, 0, canvas.width, canvas.height);
             blob = await canvasToBlob(canvas, type, quality);
             if (blob && blob.size <= MAX_BYTES) {
                 break;
             }
-            if (quality > 0.5) {
+            if (!keepAlpha && quality > 0.5) {
                 quality -= 0.08;
             } else {
                 width *= 0.82;
@@ -110,8 +139,12 @@
             attempts += 1;
         }
 
+        if (!blob || blob.size >= file.size) {
+            return { file: file, resized: false, originalSize: file.size };
+        }
         var base = (file.name || 'image').replace(/\.[^.]+$/, '');
-        var next = new File([blob], base + '.jpg', { type: type, lastModified: Date.now() });
+        var ext = type === 'image/png' ? '.png' : (type === 'image/webp' ? '.webp' : '.jpg');
+        var next = new File([blob], base + ext, { type: type, lastModified: Date.now() });
         return { file: next, resized: true, originalSize: file.size };
     }
 

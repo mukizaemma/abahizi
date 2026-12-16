@@ -45,7 +45,8 @@
                     <div class="col-sm-6 col-lg-4">
                         <div class="about-core-white-card h-100">
                             <span class="about-core-white-card__index">{{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
-                            <p class="mb-0">{{ $item }}</p>
+                            @php [$valueTitle] = array_map('trim', preg_split('/\s+[—–-]\s+|:\s+/u', $item, 2)); @endphp
+                            <p class="mb-0">{{ $valueTitle }}</p>
                         </div>
                     </div>
                 @endforeach

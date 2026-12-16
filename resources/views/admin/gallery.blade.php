@@ -109,15 +109,15 @@
                                         <div class="form-body">
                                             <div class="row mb-3">
                                                 <div class="col-12">
-                                                    <label for="image" class="form-label">Select file</label>
-                                                    <input type="file" id="image" name="image" class="form-control" accept="image/*" required>
-                                                    <small class="text-muted">Optional size guide: 540×600 pixels. Larger files are compressed automatically.</small>
+                                                    <label for="image" class="form-label">Select photos <span class="text-muted fw-normal">(you can pick several at once)</span></label>
+                                                    <input type="file" id="image" name="images[]" class="form-control" accept="image/*" multiple required>
+                                                    <small class="text-muted">Optional size guide: 540×600 pixels. Photos over 700 KB are made smaller automatically.</small>
                                                 </div>
                                             </div>
 
                                             <div class="row mb-3">
                                                 <div class="col-12">
-                                                    <label for="caption" class="form-label">Caption <span class="text-muted fw-normal">(optional)</span></label>
+                                                    <label for="caption" class="form-label">Caption <span class="text-muted fw-normal">(optional, used for every photo in this upload)</span></label>
                                                     <input type="text" id="caption" name="caption" class="form-control" placeholder="Optional caption">
                                                 </div>
                                             </div>

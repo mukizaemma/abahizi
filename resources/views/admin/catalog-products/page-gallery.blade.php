@@ -25,12 +25,12 @@
 
                 <div class="card mb-4">
                     <div class="card-body">
-                        <h2 class="h5">Add a photo</h2>
+                        <h2 class="h5">Add photos</h2>
                         <form action="{{ route('catalogProducts.pageGallery.store') }}" method="POST" enctype="multipart/form-data" class="row g-3">
                             @csrf
                             <div class="col-md-8">
-                                <label class="form-label">Photo</label>
-                                <input type="file" name="image" class="form-control" accept="image/*" required>
+                                <label class="form-label">Photos <small class="text-muted">(select several at once)</small></label>
+                                <input type="file" name="images[]" class="form-control" accept="image/*" multiple required>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label">Caption <span class="text-muted">(optional)</span></label>

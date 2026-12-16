@@ -37,6 +37,9 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
             \App\Http\Middleware\SetLocale::class,
+            \App\Http\Middleware\ResizeLargeUploads::class,
+            \App\Http\Middleware\ReturnToEditedPage::class,
+            \App\Http\Middleware\ServeWebpImages::class,
         ],
 
         'api' => [

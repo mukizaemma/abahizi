@@ -1,5 +1,7 @@
 @extends('layouts.frontbase')
 
+@section('title', __('site.nav.contact'))
+
 @section('content')
 
     @include('frontend.includes.page-header', [

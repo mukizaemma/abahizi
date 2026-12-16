@@ -40,21 +40,22 @@ class GalleryController extends Controller
     {
         $request->validate([
             'caption' => ['nullable', 'string', 'max:255'],
-            'image' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:4096'],
+            'image' => ['required_without:images', 'nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:4096'],
+            'images' => ['required_without:image', 'array', 'max:20'],
+            'images.*' => ['image', 'mimes:jpeg,png,jpg,gif,webp', 'max:4096'],
         ]);
-        $data = new Image();
-        $data->caption = trim((string) $request->input('caption')) ?: null;
-        $data->program_id = null;
-
-        // Uploading image
-        if ($request->hasFile('image')) {
-            $data->image = $request->file('image')->store('images/gallery', 'public');
+        $files = array_values(array_filter(array_merge((array) $request->file('images', []), [$request->file('image')])));
+        $stored = 0;
+        foreach ($files as $file) {
+            $data = new Image();
+            $data->caption = trim((string) $request->input('caption')) ?: null;
+            $data->program_id = null;
+            $data->image = $file->store('images/gallery', 'public');
+            $stored += $data->save() ? 1 : 0;
         }
 
-        $stored = $data->save();
-
-        if($stored){
-            return redirect()->route('images')->with('success', 'New image has been added successfully');
+        if ($stored > 0) {
+            return redirect()->route('images')->with('success', $stored === 1 ? 'New image has been added successfully' : $stored . ' images have been added successfully');
         }
 
         return redirect()->back()->with('error','Failed to add new Image');

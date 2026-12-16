@@ -41,6 +41,12 @@ class NewsController extends Controller
             'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:4096'],
             'gallery.*' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:4096'],
             'status' => ['nullable', 'in:draft,publish'],
+            'excerpt' => ['nullable', 'string', 'max:300'],
+            'published_on' => ['nullable', 'date'],
+            'gallery_captions' => ['nullable', 'array'],
+            'gallery_captions.*' => ['nullable', 'string', 'max:255'],
+            'new_gallery_caption' => ['nullable', 'string', 'max:255'],
+            'remove_cover' => ['nullable', 'boolean'],
         ]);
 
         $fileName = '';
@@ -56,7 +62,8 @@ class NewsController extends Controller
         $blog->body = $request->input('body');
         $blog->image = $fileName ?: null;
         $blog->slug = $this->uniqueSlug($request->input('title'));
-        $blog->published_at = $publishNow ? now() : null;
+        $blog->published_at = $publishNow ? $this->publishDate($request) : null;
+        $this->fillSummary($blog, $request);
         $blog->published_by = $publishNow ? (Auth::id() ?? Auth::guard('admin')->id()) : null;
         if (Schema::hasColumn('news', 'added_by')) {
             $blog->added_by = Auth::id() ?? Auth::guard('admin')->id();
@@ -68,6 +75,7 @@ class NewsController extends Controller
                 $path = $gallery->store('images/news/gallery', 'public');
                 $blog->blogimages()->create([
                     'gallery' => $path,
+                    'caption' => $request->input('new_gallery_caption') ?: null,
                     'news_id' => $blog->id,
                 ]);
             }
@@ -95,15 +103,27 @@ class NewsController extends Controller
             'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:4096'],
             'gallery.*' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:4096'],
             'status' => ['nullable', 'in:draft,publish'],
+            'excerpt' => ['nullable', 'string', 'max:300'],
+            'published_on' => ['nullable', 'date'],
+            'gallery_captions' => ['nullable', 'array'],
+            'gallery_captions.*' => ['nullable', 'string', 'max:255'],
+            'new_gallery_caption' => ['nullable', 'string', 'max:255'],
+            'remove_cover' => ['nullable', 'boolean'],
         ]);
 
         $blog = News::with('blogimages')->findOrFail($id);
 
-        if ($request->hasFile('image')) {
+        if ($request->hasFile('image') || $request->boolean('remove_cover')) {
             if (! empty($blog->image) && Storage::disk('public')->exists($blog->image)) {
                 Storage::disk('public')->delete($blog->image);
             }
-            $blog->image = $request->file('image')->store('images/news', 'public');
+            $blog->image = $request->hasFile('image')
+                ? $request->file('image')->store('images/news', 'public')
+                : null;
+        }
+
+        foreach ((array) $request->input('gallery_captions', []) as $imageId => $caption) {
+            $blog->blogimages->firstWhere('id', (int) $imageId)?->update(['caption' => trim((string) $caption) ?: null]);
         }
 
         if ($request->hasFile('gallery')) {
@@ -111,6 +131,7 @@ class NewsController extends Controller
                 $path = $gallery->store('images/news/gallery', 'public');
                 $blog->blogimages()->create([
                     'gallery' => $path,
+                    'caption' => $request->input('new_gallery_caption') ?: null,
                     'news_id' => $blog->id,
                 ]);
             }
@@ -121,8 +142,12 @@ class NewsController extends Controller
         $blog->body = $request->input('body');
         $blog->slug = $this->uniqueSlug($request->input('title'), $blog->id);
 
+        $this->fillSummary($blog, $request);
+
         if ($request->input('status') === 'publish') {
-            $blog->published_at = $blog->published_at ?: now();
+            $blog->published_at = $request->filled('published_on')
+                ? $this->publishDate($request)
+                : ($blog->published_at ?: now());
             $blog->published_by = $blog->published_by ?: (Auth::id() ?? Auth::guard('admin')->id());
         } elseif ($request->input('status') === 'draft') {
             $blog->published_at = null;
@@ -190,6 +215,24 @@ class NewsController extends Controller
         }
         $image->delete();
         return back()->with('warning', 'Gallery image deleted.');
+    }
+
+    private function fillSummary(News $blog, Request $request): void
+    {
+        if (Schema::hasColumn('news', 'excerpt')) {
+            $blog->excerpt = trim((string) $request->input('excerpt')) ?: null;
+        }
+    }
+
+    /** The date shown on the update; keeps today's time when only a date is picked. */
+    private function publishDate(Request $request)
+    {
+        if (! $request->filled('published_on')) {
+            return now();
+        }
+        $date = \Illuminate\Support\Carbon::parse($request->input('published_on'));
+
+        return $date->isToday() ? now() : $date->setTime(9, 0);
     }
 
     private function uniqueSlug(string $title, ?int $ignoreId = null): string

@@ -1,5 +1,10 @@
 @extends('layouts.frontbase')
 
+@section('meta_description', \App\Support\SeoMeta::clean(($report->highlight_message ?? '') ?: ($report->description ?? '')))
+@if(($report->images ?? collect())->isNotEmpty())
+    @section('og_image', $report->images->first()->imageUrl())
+@endif
+
 @section('title', $report->heading)
 
 @section('content')

@@ -1,5 +1,11 @@
 @extends('layouts.frontbase')
 
+@section('meta_description', \App\Support\SeoMeta::clean($blog->summaryText()))
+@if($blog->coverUrl())
+    @section('og_image', $blog->coverUrl())
+@endif
+@section('og_type', 'article')
+
 @section('title', $blog->title)
 
 @section('content')
@@ -17,13 +23,13 @@
             </div>
             <div class="update-hero__overlay">
                 <div class="container">
-                    <a class="update-hero__back" href="{{ route('posts') }}">&larr; {{ __('site.updates.back') }}</a>
+                    <a class="update-hero__back" href="{{ route('posts') }}">&larr; {{ \App\Support\SiteCopy::get('updates_back') }}</a>
                     <time class="update-hero__date" datetime="{{ optional($blog->displayDate())->toDateString() }}">
                         {{ optional($blog->displayDate())->format('d M Y') }}
                     </time>
                     <h1 class="update-hero__title">{{ $blog->title }}</h1>
                     @if(!empty($blog->author))
-                        <p class="update-hero__by">{{ __('site.updates.by') }} {{ $blog->author }}</p>
+                        <p class="update-hero__by">{{ \App\Support\SiteCopy::get('updates_by') }} {{ $blog->author }}</p>
                     @endif
                 </div>
             </div>
@@ -31,13 +37,13 @@
     @else
         <header class="update-hero update-hero--plain">
             <div class="container">
-                <a class="update-hero__back update-hero__back--dark" href="{{ route('posts') }}">&larr; {{ __('site.updates.back') }}</a>
+                <a class="update-hero__back update-hero__back--dark" href="{{ route('posts') }}">&larr; {{ \App\Support\SiteCopy::get('updates_back') }}</a>
                 <time class="update-hero__date" datetime="{{ optional($blog->displayDate())->toDateString() }}">
                     {{ optional($blog->displayDate())->format('d M Y') }}
                 </time>
                 <h1 class="update-hero__title update-hero__title--dark">{{ $blog->title }}</h1>
                 @if(!empty($blog->author))
-                    <p class="update-hero__by update-hero__by--dark">{{ __('site.updates.by') }} {{ $blog->author }}</p>
+                    <p class="update-hero__by update-hero__by--dark">{{ \App\Support\SiteCopy::get('updates_by') }} {{ $blog->author }}</p>
                 @endif
             </div>
         </header>
@@ -45,8 +51,8 @@
 
     <div class="container">
         <div class="update-article__layout">
-            <aside class="update-article__share" aria-label="{{ __('site.updates.share') }}">
-                <span>{{ __('site.updates.share') }}</span>
+            <aside class="update-article__share" aria-label="{{ \App\Support\SiteCopy::get('updates_share') }}">
+                <span>{{ \App\Support\SiteCopy::get('updates_share') }}</span>
                 <a href="https://wa.me/?text={{ urlencode($shareText . ' ' . $shareUrl) }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
                     <i class="fab fa-whatsapp" aria-hidden="true"></i>
                 </a>
@@ -68,14 +74,19 @@
                 @if($galleryItems->isNotEmpty())
                     <section class="update-article__gallery" aria-labelledby="update-gallery-title">
                         <div class="update-article__gallery-head">
-                            <h2 id="update-gallery-title">{{ __('site.updates.gallery') }}</h2>
-                            <p>{{ $galleryItems->count() }} {{ __('site.updates.photos') }}</p>
+                            <h2 id="update-gallery-title">{{ \App\Support\SiteCopy::get('updates_gallery') }}</h2>
+                            <p>{{ $galleryItems->count() }} {{ $galleryItems->count() === 1 ? __('site.updates.photo') : \App\Support\SiteCopy::get('updates_photos') }}</p>
                         </div>
                         <div class="update-article__gallery-grid update-article__gallery-grid--{{ min(3, $galleryItems->count()) }}">
                             @foreach($galleryItems as $image)
-                                <a class="update-article__gallery-item popup-image" href="{{ $image->imageUrl() }}">
-                                    <img src="{{ $image->imageUrl() }}" alt="{{ $image->caption ?: $blog->title }}" loading="lazy">
-                                </a>
+                                <figure class="update-article__gallery-item">
+                                    <a class="popup-image" href="{{ $image->imageUrl() }}" @if($image->caption) title="{{ $image->caption }}" @endif>
+                                        <img src="{{ $image->imageUrl() }}" alt="{{ $image->caption ?: $blog->title }}" loading="lazy">
+                                    </a>
+                                    @if($image->caption)
+                                        <figcaption>{{ $image->caption }}</figcaption>
+                                    @endif
+                                </figure>
                             @endforeach
                         </div>
                     </section>
@@ -89,7 +100,7 @@
     <section class="update-related" aria-labelledby="update-related-title">
         <div class="container">
             <div class="update-related__head">
-                <h2 id="update-related-title">{{ __('site.updates.more_title') }}</h2>
+                <h2 id="update-related-title">{{ \App\Support\SiteCopy::get('updates_more') }}</h2>
                 <a href="{{ route('posts') }}" class="update-related__all">{{ __('site.home.updates_cta') }} <span aria-hidden="true">→</span></a>
             </div>
             <div class="update-related__grid">

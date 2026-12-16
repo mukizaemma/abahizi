@@ -3,6 +3,7 @@
 
     $parallaxUrl = SectionBackgroundService::resolve('core_values_background', $about) ?? '';
     $coreValueItems = \App\Support\CoreValues::parseItems($mission->core_values_list ?? null, $mission->values ?? '');
+    $coreValueItems = \App\Support\CoreValues::withDescriptions($coreValueItems);
 
     $sectionClassExtra = $coreValuesParallaxSectionClass ?? '';
     $overlayClassExtra = $coreValuesParallaxOverlayClass ?? '';
@@ -33,7 +34,10 @@
                         <li class="col-sm-6 col-lg-4">
                             <div class="core-values-card h-100">
                                 <span class="core-values-card__index" aria-hidden="true">{{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
-                                <p class="core-values-card__text mb-0">{{ $item }}</p>
+                                <p class="core-values-card__text mb-0">{{ $item['title'] }}</p>
+                                @if($item['text'] !== '')
+                                    <p class="core-values-card__line mb-0">{{ $item['text'] }}</p>
+                                @endif
                             </div>
                         </li>
                     @endforeach

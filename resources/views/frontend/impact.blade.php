@@ -58,7 +58,7 @@
         'caption' => __('site.impact.caption'),
     ])
 
-    @include('frontend.includes.luxury.impact-ticker')
+    @include('frontend.includes.impact-showcase')
 
     @include('frontend.includes.impact-pillars', [
         'heading' => 'Our impact pillars',
