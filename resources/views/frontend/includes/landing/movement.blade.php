@@ -1,7 +1,7 @@
 @php
     $values = [
         ['icon' => 'fa-hands-holding', 'title' => \App\Support\SiteCopy::get('value_1_title'), 'text' => \App\Support\SiteCopy::get('value_1_text')],
-        ['icon' => 'fa-people-group', 'title' => \App\Support\SiteCopy::get('value_2_title'), 'text' => \App\Support\SiteCopy::get('value_2_text')],
+        ['icon' => 'fa-users', 'title' => \App\Support\SiteCopy::get('value_2_title'), 'text' => \App\Support\SiteCopy::get('value_2_text')],
         ['icon' => 'fa-seedling', 'title' => \App\Support\SiteCopy::get('value_3_title'), 'text' => \App\Support\SiteCopy::get('value_3_text')],
     ];
 @endphp
@@ -21,6 +21,7 @@
             <div class="lh-move__cards">
                 @foreach($values as $index => $value)
                     <article class="lh-value-card lh-reveal" style="transition-delay: {{ $index * 0.08 }}s">
+                        <span class="lh-value-card__num" aria-hidden="true">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
                         <span class="lh-value-card__icon" aria-hidden="true"><i class="fas {{ $value['icon'] }}"></i></span>
                         <h3>{{ $value['title'] }}</h3>
                         <p>{{ $value['text'] }}</p>

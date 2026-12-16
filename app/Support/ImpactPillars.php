@@ -90,7 +90,7 @@ class ImpactPillars
                 'title' => __('site.landing.pillar_4_title'),
                 'text' => __('site.landing.pillar_4_text'),
                 'value' => '',
-                'icon' => 'fa-people-roof',
+                'icon' => 'fa-users',
                 'image' => null,
                 'slug' => null,
             ],

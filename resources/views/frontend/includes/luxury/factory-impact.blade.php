@@ -22,7 +22,7 @@
 
     $impactPillars = [
         [
-            'icon' => 'fa-people-group',
+            'icon' => 'fa-users',
             'title' => __('site.factory.impact_pillars.jobs_title'),
             'desc' => __('site.factory.impact_pillars.jobs_desc'),
             'stat' => $about->artisans_count ?? ($about->jobs_created ?? '270+'),

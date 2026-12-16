@@ -46,27 +46,24 @@
 
         <div class="lh-impact__pillars">
             @foreach($pillars as $index => $pillar)
-                <article class="lh-pillar lh-reveal{{ !empty($pillar['image']) ? ' lh-pillar--photo' : '' }}" style="transition-delay: {{ $index * 0.07 }}s">
+                @php
+                    $pillarPhoto = !empty($pillar['image']) ? $pillar['image'] : ($impactPhotos[$index] ?? null);
+                @endphp
+                <article class="lh-pillar lh-pillar--card lh-reveal" style="transition-delay: {{ $index * 0.07 }}s">
                     <div class="lh-pillar__media">
-                        @if(!empty($pillar['image']))
-                            <img src="{{ $pillar['image'] }}" alt="" loading="lazy" decoding="async">
+                        @if($pillarPhoto)
+                            <img src="{{ $pillarPhoto }}" alt="{{ $pillar['title'] }}" loading="lazy" decoding="async">
                         @endif
-                        <span class="lh-pillar__icon" aria-hidden="true"><i class="fas {{ $pillar['icon'] }}"></i></span>
+                        @if(($pillar['value'] ?? '') !== '')
+                            <span class="lh-pillar__value">{{ $pillar['value'] }}</span>
+                        @endif
                     </div>
-                    @if(($pillar['value'] ?? '') !== '')
-                        <p class="lh-pillar__value">{{ $pillar['value'] }}</p>
-                    @endif
-                    <h3 class="lh-pillar__title">{{ $pillar['title'] }}</h3>
-                    <p class="lh-pillar__text">{{ $pillar['text'] }}</p>
+                    <div class="lh-pillar__body">
+                        <span class="lh-pillar__icon" aria-hidden="true"><i class="fas {{ $pillar['icon'] }}"></i></span>
+                        <h3 class="lh-pillar__title">{{ $pillar['title'] }}</h3>
+                        <p class="lh-pillar__text">{{ $pillar['text'] }}</p>
+                    </div>
                 </article>
-            @endforeach
-        </div>
-
-        <div class="lh-impact__photos">
-            @foreach($impactPhotos as $index => $src)
-                <figure class="lh-impact-photo lh-reveal" style="transition-delay: {{ $index * 0.08 }}s">
-                    <img src="{{ $src }}" alt="" loading="lazy" decoding="async">
-                </figure>
             @endforeach
         </div>
 

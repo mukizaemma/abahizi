@@ -24,7 +24,7 @@
         ['icon' => 'fa-industry', 'title' => 'Scalable CMT production', 'desc' => 'Lean manufacturing from sampling through bulk orders—with multi-point quality checks before export.'],
         ['icon' => 'fa-gem', 'title' => 'Factory employee craftsmanship', 'desc' => 'Hand stitching, leather work, beading, and finishing by a skilled, full-time production team.'],
         ['icon' => 'fa-handshake', 'title' => 'Reliable partnership', 'desc' => 'Clear timelines, responsive communication, and a factory team focused on meeting partner expectations.'],
-        ['icon' => 'fa-people-group', 'title' => 'Empowered workforce', 'desc' => 'Stable employment, skills training, and community support that strengthen retention and workmanship.'],
+        ['icon' => 'fa-users', 'title' => 'Empowered workforce', 'desc' => 'Stable employment, skills training, and community support that strengthen retention and workmanship.'],
         ['icon' => 'fa-earth-africa', 'title' => 'Made in Rwanda', 'desc' => 'Ethical production rooted in Masoro—delivering quality bags for regional and global markets.'],
     ];
 @endphp
